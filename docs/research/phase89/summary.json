@@ -1,0 +1,21 @@
+{
+  "lifecycle_checks": 24,
+  "independent_output_comparisons": 84,
+  "independent_cases": {
+    "v1-historical": 12,
+    "v1-current": 12,
+    "v2-historical": 12,
+    "v2-current": 12,
+    "cross-current": 9,
+    "source-drift": 9,
+    "context-drift": 0
+  },
+  "concurrent_session_replays": 512,
+  "concurrent_workload_activations": 32,
+  "activation_race_winners": 1,
+  "activation_race_rejections": 7,
+  "benchmark_requests": 200,
+  "warm_receipt_median_us": 16.2225,
+  "final_generation": 34,
+  "production_authorized": false
+}
