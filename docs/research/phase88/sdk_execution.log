@@ -1,0 +1,26 @@
+PASS empty store withheld
+PASS distinct authenticated libraries
+PASS alternate proof idempotent
+PASS initial session pin
+PASS receipt independent replay
+PASS captured-current replay
+PASS historical cannot assert current
+PASS missing capture context withheld
+PASS unknown mode rejected
+PASS historical context misuse rejected
+PASS modified payload rejected
+PASS modified generation rejected
+PASS modified receipt digest rejected
+PASS activation pins new session
+PASS old session isolated after activation
+PASS cross-library receipt rejected
+PASS stale activation rejected
+PASS unchanged activation rejected
+PASS unknown library rejected
+PASS old current receipt cannot establish changed context
+PASS session survives SDK destruction
+PASS restart durable active identity
+PASS eight concurrent contenders one winner
+PASS concurrent immutable session replays
+BENCH median_us 12.539 trials 200
+TOTAL 24
