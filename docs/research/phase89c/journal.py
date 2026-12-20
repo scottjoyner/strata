@@ -86,3 +86,4 @@ def qualify(root,path):
     print(json.dumps({'run':run,'nodes':sum(counts.values()),'edges':d.execute('select count(*) from edge').fetchone()[0],'node_counts':counts,'decisions':len(decisions),'eligible_at_capture':132,'currently_authorized':0,'fingerprint':f,'rollback_replay_conflict_restart_integrity':'PASS'},indent=2));d.close()
 
 if __name__=='__main__': qualify(pathlib.Path(sys.argv[1]).resolve(),sys.argv[2])
+
