@@ -1,0 +1,12 @@
+{
+  "qualified_new_operations": 12,
+  "native_assertions": 38,
+  "captured_current_comparisons": 216,
+  "historical_comparisons": 36,
+  "receipt_digest_comparisons": 21,
+  "final_epoch": 3,
+  "final_revision": 3,
+  "revoked_libraries": 3,
+  "accepted_unique_requests": 19,
+  "production_authorized": false
+}
