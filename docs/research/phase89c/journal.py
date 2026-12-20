@@ -32,6 +32,7 @@ def node(d,i,k,p):
     d.execute('insert or ignore into node values(?,?,?)',(i,k,canon(p)))
     check(d.execute('select kind,props from node where id=?',(i,)).fetchone()==(k,canon(p)),'identity conflict')
     return i
+
 def edge(d,a,k,b): d.execute('insert or ignore into edge values(?,?,?)',(a,k,b))
 
 def ingest(d,root,interrupt=False):
@@ -86,4 +87,3 @@ def qualify(root,path):
     print(json.dumps({'run':run,'nodes':sum(counts.values()),'edges':d.execute('select count(*) from edge').fetchone()[0],'node_counts':counts,'decisions':len(decisions),'eligible_at_capture':132,'currently_authorized':0,'fingerprint':f,'rollback_replay_conflict_restart_integrity':'PASS'},indent=2));d.close()
 
 if __name__=='__main__': qualify(pathlib.Path(sys.argv[1]).resolve(),sys.argv[2])
-
