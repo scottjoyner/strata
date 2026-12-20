@@ -1,0 +1,8 @@
+{
+  "library_pin": "6c21c9022190437851af7687bcf3ab26816f75255a01e83fcb2ee8808ca3e930",
+  "trust_sha256": "e213280f2bd97e4d1acf3b5db133bf853e1b20cb992263187080ba5a5110a68a",
+  "qualified_operations": 12,
+  "replayed_operations": 12,
+  "proof_modes": 2,
+  "production_authorized": false
+}
