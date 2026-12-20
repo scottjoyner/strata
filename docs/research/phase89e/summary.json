@@ -1,0 +1,55 @@
+{
+  "native_assertions": 689,
+  "paired_batches": 384,
+  "paired_output_decisions": 4608,
+  "independent_output_decisions": 6912,
+  "receipt_digests": 576,
+  "eligible_decisions": 3456,
+  "withheld_decisions": 3456,
+  "durable_revoke_audits": 36,
+  "stats": {
+    "0": {
+      "query_median_us": 24224.5115,
+      "query_total_ms": 4792.983717,
+      "charged_ms": 4919.973926,
+      "profile_median_us": {
+        "policy_ns": 101.0115,
+        "row_ns": 13.66,
+        "auth_ns": 1041.315,
+        "context_ns": 22146.8635,
+        "source_ns": 72.5085,
+        "output_ns": 21.7725,
+        "commit_ns": 702.613
+      }
+    },
+    "1": {
+      "query_median_us": 23273.5105,
+      "query_total_ms": 4618.678238,
+      "charged_ms": 4739.319859,
+      "profile_median_us": {
+        "policy_ns": 98.5175,
+        "row_ns": 13.555,
+        "auth_ns": 1.502,
+        "context_ns": 22362.0955,
+        "source_ns": 72.509,
+        "output_ns": 21.5525,
+        "commit_ns": 661.1005
+      }
+    },
+    "2": {
+      "query_median_us": 4971.2435,
+      "query_total_ms": 979.761853,
+      "charged_ms": 1099.737944,
+      "profile_median_us": {
+        "policy_ns": 47.451,
+        "row_ns": 8.192,
+        "auth_ns": 0.726,
+        "context_ns": 4380.059,
+        "source_ns": 32.874,
+        "output_ns": 13.73,
+        "commit_ns": 432.959
+      }
+    }
+  },
+  "production_authorized": false
+}
