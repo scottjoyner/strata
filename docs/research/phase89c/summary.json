@@ -1,0 +1,21 @@
+{
+  "run": "722cdb5d1c7bf5acddb1acb230d0a5f0c1e53c463d400a0e53302f7a8d27f0cd",
+  "nodes": 359,
+  "edges": 768,
+  "node_counts": {
+    "batch": 1,
+    "decision": 252,
+    "final_policy": 3,
+    "library": 3,
+    "observation": 21,
+    "operation": 27,
+    "output": 22,
+    "receipt": 21,
+    "source": 9
+  },
+  "decisions": 252,
+  "eligible_at_capture": 132,
+  "currently_authorized": 0,
+  "fingerprint": "f3bd6b68b93c2be909cd32a69f0f316dedd6c309820b3e8c068c50ee96d72d3b",
+  "rollback_replay_conflict_restart_integrity": "PASS"
+}
