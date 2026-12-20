@@ -1,0 +1,125 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,tabularx,array,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{163747}
+\definecolor{muted}{HTML}{4B626D}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\textcolor{muted}{MACHINE-NATIVE SDK / RESEARCH DRAFT}}\rhead{\small\textcolor{muted}{PHASE 88}}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\sect}[1]{\section*{\textcolor{ink}{#1}}}
+\newcommand{\ph}[1]{\textsf{P#1}}
+\begin{document}
+{\small\textcolor{muted}{TECHNICAL MANUSCRIPT \quad $\bullet$ \quad VERSION 0.1 \quad $\bullet$ \quad 19 DECEMBER 2026}}
+
+\vspace{10pt}
+{\huge\bfseries\textcolor{ink}{Evidence-bound procedural memory for reusable computational capabilities}\par}
+\vspace{6pt}
+{\large Native admission, persistent sessions, economic controls and multimodal identity}\par
+\vspace{8pt}
+{\small Research workstream: Magnitude / Strata / SensorGraft / AssistX. Draft for author review; no submission or production authorization.}
+\sect{Abstract}
+Repeated agent workloads may re-execute deterministic procedures even when previously qualified results remain applicable. We present a local reference architecture for retaining computational results with explicit input, implementation, output and trust identities. The prototype combines signed Merkle libraries, native verification, transactional procedural memory, generation-pinned sessions and dependency-aware revalidation. Across archived controlled experiments, shared proofs reduced a twelve-record bundle by 16.25\%; persistent historical sessions reduced amortized shared-proof verification costs by 86.48\%; and source-aware revalidation reduced repeated source hashing by 66.67\%. A procedural consumer matched 288 recomputation outputs while reducing measured workload costs by 43.75\%. An audio experiment matched 160 integer metric comparisons and avoided 16 of 32 native executions through exact PCM identity. Conversely, five adaptive representation policies failed to beat the best fixed strategy after applicable charges. A fresh Phase 88 rebuild repeated 24 SDK lifecycle checks and 84 independent output decisions. These observations support further investigation of evidence-bound deterministic reuse, not claims of general reasoning improvement, semantic equivalence, LLM token savings or production readiness.
+\sect{1. Problem and contribution}
+The research question is whether an agent can reuse a previously qualified computation, detect when its context no longer matches, and retain an auditable account of the cost and provenance of that decision. The proposal treats inference, deterministic execution and retrieval as distinct capabilities. Retained evidence is not itself authorization to execute a capability.
+
+The contribution is a reference integration of established mechanisms: reproducible computation, content addressing, signature verification, dependency invalidation, persistent sessions and evidence-sensitive admission. It is not a new cryptographic primitive or a demonstrated replacement for model inference. The system is qualified only on archived static analyses, controlled local timing workloads, and synthetic PCM features. The trace-discovery fixtures are not evidence of live engineering activity; live trace ingestion remains withheld.
+\sect{Research questions}
+\textbf{RQ1.} Can independently checked results be represented and retrieved without changing output identity? \textbf{RQ2.} Can a session preserve a historical snapshot while current-source eligibility and trust change? \textbf{RQ3.} Does reuse repay verification, initialization and acquisition expenses? \textbf{RQ4.} Can distinct modalities share a provenance contract without equating their trust or semantics?
+\vfill
+{\small\textcolor{muted}{Evidence scope: phases 67--87, including 74B, 75B and 75C. Phase 88 adds archival audit and a fresh local SDK rebuild.}}
+\newpage
+\sect{2. Architecture and formal contract}
+For an operation with input bytes $x$, a canonical descriptor $d$, and a computational context $c$, define a conceptual identity
+\[k=H(\mathrm{domain}\,\|\,\mathrm{canon}(d,H(x),c)).\]
+The domain-separated identity is a model of the common contract, not a claim that every prior implementation uses identical serialization. An evidence record binds $k$, output $y$, its digest $H(y)$, qualification method and scope. A signed library commits to record identities through a Merkle root; a receiver verifies against pinned trust. A separate decision binds session, library generation, mode and policy revision. Unkeyed receipt hashes establish internal consistency, not signer authenticity.
+
+\textbf{Historical retrieval} returns a pinned, authenticated result as evidence about a prior computation. \textbf{Captured-current retrieval} additionally checks the captured source and implementation context. Captures are sequential in the reference, not atomic. An invalidated result is withheld or recomputed under a separately defined qualification policy. An archived revocation does not erase historical evidence or permit renewed execution.
+
+\begin{center}
+\setlength{\fboxsep}{7pt}
+\fcolorbox{ink}{ink!5}{\parbox{0.88\linewidth}{\centering Typed operation / learned intent (optional)\\[3pt]$\downarrow$\\ Evidence and economic admission: reuse / compute / hold\\[3pt]$\downarrow$\\ Native SDK: signed library, pinned session, current-source validation\\[3pt]$\downarrow$\\ Transactional store and procedural graph: source, output, trust, outcomes}}
+\end{center}
+\textbf{Identity boundaries.} Source-local static analysis depends on the relevant file and computational context; historical import closures identify potential runtime requalification, not complete runtime dependencies. PCM identity is defined over decoded signed 16-bit mono samples and an explicit audio context, not the WAV container's metadata. An audio content match cannot establish speech or semantic equivalence. A graph edge is descriptive; it is not a trust decision.
+\sect{3. Evaluation methodology}
+The unit of evaluation varies by experiment: record, request, proof subset, dependency scenario or batch. Counts must not be pooled into an aggregate accuracy statistic because later phases reuse earlier artifacts. Output agreement is measured against the specified reference or signed fixture, not a universal correctness oracle. Latency results are local elapsed time; some arms include process startup, and others intentionally exclude I/O or initialization. Comparisons are restricted to their matched workload and stated timing boundary.
+
+The native reference uses C++20, OpenSSL, json-c and SQLite; selected comparators use Python, NumPy and scikit-learn. The source-analysis experiments use four archived modules and three operations (imports, definitions, literal SHA-256 lines). The primary and comparator implementations are separate but share specification assumptions. Trust pins and the exact Python executable restrict replay portability; a new runtime requires a new qualification rather than bypassing the pin.
+\newpage
+\sect{4. Authentication, lifecycle and reuse results}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.14\linewidth}X p{0.27\linewidth}@{}}
+\toprule Phase & Observed result & Scope / boundary\\\midrule
+69--70 & 12 operations; 4,095 nonempty subsets; 8,190 representation verifications; full bundle 19,839 vs 16,616 bytes & Signed experimental fixtures; not live traces\\
+71--73 & 192 selective/full comparisons; 252 native lookup/output comparisons; 24 TCP transfers, 288 comparisons & Static source; loopback only\\
+76 & 2,880 benchmark comparisons; shared-proof amortized historical cost 2,635.40 to 356.31 ms & 40 requests plus applicable startup; historical only\\
+77 & 2,048 concurrent reads; 24,576 comparisons; one of eight activation contenders succeeds & Two pinned versions; local threads\\
+78 & 4,800 benchmark comparisons; 4,800 to 1,600 source hashes; 42.633 to 24.666 $\mu$s median & Captured bytes; excludes I/O, runtime hashing and admission\\
+79 & 18 tests; two recovered libraries; V1 recovery 1,006.15 vs warm 12.363 $\mu$s & SQLite recovery versus in-memory retrieval\\
+80--81 & 24 SDK checks, 512 concurrent replays; broker 120 receipts and 1,440 comparisons & Local IPC; trusted relay\\
+82 & 288/288 output comparisons; 204 reused, 84 fresh; 877.62 to 493.67 ms & Dual implementation and charged startup/capture\\
+83A & 720 pairwise output comparisons; hybrid 819.16 vs typed baseline 1,326.15 ms & Small intent classifier; zero LLM requests\\
+84 & 1,404 comparisons; 414 reused; broker starts 18 to 12; queries 72 to 36 & 2.65\% incremental savings; mixed cohort regressed\\
+85--86 & 33 trust tests; two persisted revocations; graph 385 nodes, 1,275 edges; 2,304 eligibility decisions & Local wrapper and historical graph, not live trust authority\\
+87 & 160 audio comparisons; 16/32 hits; 61.27 to 34.20 ms & Synthetic PCM; unsigned results, in-process reuse\\
+\bottomrule
+\end{tabularx}
+\normalsize
+\sect{4.1. Interpreting the measured mechanisms}
+These measurements establish equivalence under the tested contracts and show opportunities to eliminate redundant work. The persistent session gain changes the freshness semantics: a historical cache lookup is not a substitute for current-source validation. The shared-proof representation saves bandwidth but need not save wall-clock time. Repeated receipt occurrences are not independent evidence: P86 records 27 occurrences and six distinct digests. Neither digest diversity nor output agreement alone constitutes statistical independence or mathematical proof.
+\newpage
+\sect{5. Negative results: economics of learning}
+A strategy should account for acquisition, initialization, verification, migration and execution. For an anticipated remaining horizon $h$, a proposed acquisition gate is
+\[h\,\widehat g_{\mathrm{lower}}>C_{\mathrm{probe}}+C_{\mathrm{switch}}+C_{\mathrm{overhead}}.\]
+The lower gain estimate is empirical, not a confidence guarantee; the horizon is predicted, not known in general. The observed strategies used controlled horizons, paced loopback bandwidth and artificial receiver delays. Paired alternatives were measured, with a subset of probe costs charged to simulated decisions. Migration allowances where used are estimates. The retrospective oracle is unavailable before execution.
+
+\begin{tabularx}{\linewidth}{@{}lrrrX@{}}\toprule
+Phase & Best fixed (ms) & Policy (ms) & Excess & Interpretation\\\midrule
+74 & 4,484.35 & 4,864.93 & 8.49\% & Cost drift after calibration\\
+74B & 5,010.90 & 6,604.01 & 31.79\% & Exploration outweighed gains\\
+75 & 3,945.45 & 6,981.65 & 76.95\% & Budgeted but slow adaptation\\
+75B & 1,890.11 & 3,217.77 & 70.24\% & Exact context missed new delay\\
+75C & 2,071.64 & 6,180.49 & 198.34\% & Conservative supported range\\\bottomrule
+\end{tabularx}
+
+No adaptive proof-selection policy in this series passed the overall economic gate. P75 reduced costs by 65.88\% in its sustained-disruption block relative to shared proofs, but not relative to the globally best fixed baseline. P75C improved upon exact matching by 26.45\%, yet only 14/15 supported observations fell within its empirical envelope. These results argue for stronger fixed and lazy baselines, repeated randomized trials, cost attribution and exploration budgets rather than ever more complex selectors.
+\sect{5.1. When to avoid computation}
+Reuse has an economic benefit only when total charged cost is lower than an appropriate alternative. In P82, 204 of 288 operations were reused and 408 redundant primary/comparator calls were avoided. In P83A, both the typed baseline and hybrid used 72 classifier calls; therefore the 288 fewer calls compared with model-first dispatch should not be attributed to the cache. P84 further removed 36 broker queries and six starts, but aggregate benefit over eager reuse was just 2.65\%, with mixed-workload cost increasing by 10.12\%. All timings remain workload-specific.
+\sect{5.2. Proposed experimental improvements}
+Preregister the workload generator, eligibility rules, comparator, economic thresholds and stop conditions. Separate discovery data from qualification data, compare with both best fixed hindsight and a fixed strategy selected prospectively, and report paired differences with uncertainty intervals across independent runs and hosts. Include initialization, teardown and contention where relevant. Report actual completion, cap, abstention and failure counts. Do not translate classifier-call savings into LLM token or GPU savings without actual model and resource receipts.
+\newpage
+\sect{6. Phase 88 reproduction and evidence audit}
+The 24 available top-level archives (P67--87 plus the lettered iterations) were read directly from their ZIP bytes. ZIP CRC tests passed for 879 file entries. All 853 hashes listed by the 24 enclosing SHA-256 manifests matched. Two nested manifest files were not listed in their enclosing manifests; they remain covered by the newly recorded archive digests but were not independently anchored. The audit is an inventory and integrity check, not independent authentication of all historical experimental claims.
+
+A fresh extraction of P80 was compiled into a C++20 static SDK library and linked into its qualification consumer. The consumer ran against a new local SQLite database with the pinned Python executable. Its output was independently compared with the signed fixture records. The fresh execution log was supplied to the verifier (rather than reusing the archived log).
+
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}\toprule Measure & Archived P80 & Fresh P88 replay\\\midrule
+Lifecycle checks & 24/24 & 24/24\\
+Independent result/withholding comparisons & 84/84 & 84/84\\
+Concurrent session replays & 512/512 & 512/512\\
+Activation race winners & 1/8 & 1/8\\
+Median historical retrieval, 200 trials & 12.509 $\mu$s & 12.539 $\mu$s\\\bottomrule\end{tabularx}
+
+A separate fresh read-only run of the P87 standard-library verifier checked 32 WAV-to-receipt-to-graph bindings, all 160 scalar metrics, 16 distinct computation identities and the canonical graph fingerprint. Audio computation timings were not rerun in P88. This is reproduction on the local environment, not independent cross-host or third-party verification.
+\sect{7. Limitations and integration gates}
+\textbf{Trust:} experimental key pins, unsigned outcome records and local trusted writers; no externally anchored anti-rollback or distributed revocation. \textbf{Freshness:} sequential captures and incomplete environment coverage. \textbf{Scalability:} small datasets, serial broker relay, no remote performance qualification. \textbf{Perception:} exact PCM only, no learned representation or speech accuracy. \textbf{Economics:} small timing samples, controlled workload composition, no independent statistical replication or LLM receipts. \textbf{Deployment:} the native SDK and graph are standalone, with no proven live Magnitude, Strata, SensorGraft, Hermes or AssistX integration.
+
+P89 should begin with an isolated native adapter that consumes explicitly typed capabilities and returns evidence-scoped decisions. It must reject unqualified contexts, keep archives non-executable and preserve the underlying signed evidence. The accompanying integration specification defines testable acceptance gates. Phase 83B remains on HOLD; no additional fleet inference is authorized by this manuscript.
+\newpage
+\sect{8. Related mechanisms and research positioning}
+Content-addressed action caches already reuse outputs of reproducible build operations; Bazel documents a remote action cache and content-addressable output storage [1]. Ed25519 is standardized in RFC 8032 [2]; Merkle inclusion and consistency proofs are established techniques, including in Certificate Transparency [3]. SQLite's write-ahead logging is a documented transactional mechanism [4]. Our reference uses related primitives, but does not implement the Certificate Transparency protocol or claim novel cryptography. Its proposed research focus is the combination of scoped evidence, lifecycle-aware computational eligibility, procedural relationships and measured cost-sensitive reuse in agent workloads. A systematic literature review and comparisons against optimized memoization, build systems and workflow engines are required before novelty or superiority claims.
+\sect{9. Conclusion}
+The experiments support a bounded claim: authenticated deterministic results can be reused across controlled library versions, local agent sessions and exact signal identities, subject to explicit provenance and eligibility rules. In the tested settings, persistent sessions and reuse reduce duplicated work; adaptively choosing proof representations remains economically unqualified. The next scientific step is a controlled independent comparison against mature systems under changing conditions, followed by measured, authorized integration workloads. The paper is a research draft, not a certification of an autonomous intelligence system.
+\sect{References and artifact availability}
+\small
+[1] Bazel, \emph{Remote Caching}. \url{https://bazel.build/versions/7.3.0/remote/caching?hl=en}.\par
+[2] S. Josefsson and I. Liusvaara, \emph{Edwards-Curve Digital Signature Algorithm (EdDSA)}, RFC 8032, 2017. \url{https://www.rfc-editor.org/info/rfc8032/}.\par
+[3] B. Laurie et al., \emph{Certificate Transparency Version 2.0}, RFC 9162, 2021. \url{https://www.rfc-editor.org/info/rfc9162/}.\par
+[4] SQLite, \emph{Write-Ahead Logging}. \url{https://www.sqlite.org/wal.html}.\par
+\normalsize
+\textbf{Primary evidence:} internal phase packages P67--P87. Exact archive SHA-256 values, entry counts, manifest checks and summary paths are recorded in \texttt{audit.json}; source-level claim pointers are in \texttt{claims.csv}. P88 replay logs and a fresh summary accompany the manuscript. The full prior archives are included in the replication package; their original content and manifests are preserved.
+
+\textbf{Reproduction:} unpack the replication package into a fresh directory. Run \texttt{python audit.py archives} to check enclosing manifests, then follow \texttt{REPRODUCE.md}. Do not alter original archives or replace a pinned runtime to obtain a passing result. Inspect the fresh log separately from the archived one. All outputs are for research only.
+\vfill
+{\small\textcolor{muted}{Draft status: author and affiliation approval, literature review, independent replication and venue-specific formatting are outstanding. No manuscript has been submitted.}}
+\end{document}
