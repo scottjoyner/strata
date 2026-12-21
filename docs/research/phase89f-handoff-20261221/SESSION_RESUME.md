@@ -44,3 +44,6 @@ Phase 89F.16E: review of local Magnitude HEAD 90d4a6b SensorGraph signed graph-q
 
 
 Phase 89F.16F: `PHASE89F16F_REPLAY_STATE.md` specifies durable per-stream anti-replay state keyed by issuer/key epoch/namespace/source/session identity. Exact same-sequence+same digest is idempotent; same sequence+different digest is fork conflict; lower sequence is stale replay; transaction ID uniqueness, session epoch registry and independent rollback anchor are required. Atomic receipt+stream-head commit and ACK-after-readback. Design-only; no code/tests/live DB operations.
+
+
+Phase 89F.16G: added `replay_state_reference.py`, executed with `replay_state_reference_checks=15/15 PASS`. It is explicitly an in-memory single-process reference model, not persistent/restart/concurrency/signature/live DB qualification. Covers duplicate ACK, fork conflict, sequence gap, precommit no-change, lost-ACK recovery, transaction reuse, version rollback/divergence, session epoch and policy epoch. Results: `PHASE89F16G_REPLAY_MODEL_EXECUTION.md`.
