@@ -10,7 +10,7 @@ For every Gitlink it requires a matching .gitmodules path and URL, an initialize
 For every LFS pointer it parses the exact v1 pointer schema, enforces a maximum payload size before reading, locates the object in that repository's local .git/lfs/objects store, verifies declared size and SHA-256 OID, and stores the payload as a content-addressed object. Missing or corrupt objects are rejected; this provider does not download anything.
 
 ## Synthetic qualification
-Ten runs, eight assertions per run: **80/80 PASS**.
+Ten runs, ten assertions per run: **100/100 PASS**.
 - Parent with two submodules; one child contains another submodule (three pinned submodule commits total).
 - LFS payload inside a nested submodule successfully materialized and verified.
 - Nested manifest, gitlink commit/tree, and submodule origin verified.
@@ -20,6 +20,8 @@ Ten runs, eight assertions per run: **80/80 PASS**.
 - Corrupt LFS object rejected.
 - Oversized LFS payload rejected before reading.
 - Independent snapshot verification passed.
+- Root manifest record omission rejected.
+- Nested submodule manifest tampering rejected.
 
 ## Actual research-tree snapshot
 Source worktree: /home/scott/worktrees/strata-factory-89f19-20261221.
