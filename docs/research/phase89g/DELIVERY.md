@@ -1,11 +1,12 @@
 # Phase 89G delivery
 
-NAS source: `/nas/backups/machine-sdk-handoff-20261221/phase89g/`
+- Status: bounded local qualification PASS; promotion HOLD; production authorization false.
+- Environment: NAS SMB2. FICLONE/reflink and symlink creation unsupported (EOPNOTSUPP).
+- Ten repeated runs, 80 passing assertions: stable snapshot, same-inode mutation rejection, pathname replacement rejection, stored-object tamper rejection, size-limit rejection, successful two-file manifest, group-source drift rejection, and no manifest publication after failed group capture.
+- Symlink test NOT QUALIFIED on SMB2. Multi-file capture is explicitly not atomic.
+- NAS source: `/nas/backups/machine-sdk-handoff-20261221/phase89g/`.
+- Archive: `phase89g_source_and_qualification.zip`.
+- Archive SHA-256: `cd5d43dcdf7240567ee6f69dc91d8f638d424f77d7cd5eef04e97145a5e4fedc`.
+- ZIP integrity and six-file SHA256SUMS: PASS.
 
-Files: `capture.py`, `qualify.py`, `README.md`, `summary.json`.
-
-Environment: NAS mounted as SMB2. FICLONE and symlink creation unsupported. Eight deterministic assertions passed; the symlink control remains explicitly unqualified.
-
-Decision: research reference only. It creates per-file content-addressed frozen copies and performs byte rehash fences, but does not provide an atomic multi-file snapshot. Hostile-writer races beyond the tested schedules, distributed trust, and server-side snapshot guarantees remain open.
-
-No production source files were modified. No production authorization. No LLM inference was run.
+The archive and source are preserved on NAS and separately mirrored to the knowledge handoff. No production source files or repositories were modified. No live Magnitude/SensorGraft integration, hostile-writer guarantee, atomic source-set snapshot, cross-host qualification or inference economics have been established.
