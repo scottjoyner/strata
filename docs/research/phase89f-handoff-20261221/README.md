@@ -17,3 +17,6 @@ Knowledge mirror pointer: /nas/shared-knowledge-mirror/50-Research/llm-research/
 Phase 89F.16B: `PHASE89F16B_PAGE_CONTINUITY.md` documents exact page cursor semantics and projection ledger. Provision a stable source journal ID separately; validate anchor hashes, contiguous records and atomic cursor commits. `next_sequence` is the last included sequence.
 
 Phase 89F.16C: see `PHASE89F16C_CANONICAL_IDENTITY.md` for proposed domain-separated event ID and payload digest encoding plus deterministic golden vectors. Stable journal UUID is an explicit prerequisite because journal-export.v2 does not contain a journal ID. Encoder implementation and Rust/Python parity tests remain pending.
+
+
+Phase 89F.16C execution record: the standalone stdlib verifier `verify_phase89f16c_vectors.py` executed on x1-370 and returned `golden_vectors=2/2 PASS`. Event preimage length 87 bytes and payload preimage length 453 bytes; both SHA-256 outputs matched the published vectors. This is byte-encoding qualification only, not Rust/Python parity, source authenticity, or live database qualification. See `PHASE89F16C_EXECUTION.md`.
