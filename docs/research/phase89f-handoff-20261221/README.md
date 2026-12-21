@@ -15,3 +15,5 @@ Knowledge mirror pointer: /nas/shared-knowledge-mirror/50-Research/llm-research/
 
 
 Phase 89F.16B: `PHASE89F16B_PAGE_CONTINUITY.md` documents exact page cursor semantics and projection ledger. Provision a stable source journal ID separately; validate anchor hashes, contiguous records and atomic cursor commits. `next_sequence` is the last included sequence.
+
+Phase 89F.16C: see `PHASE89F16C_CANONICAL_IDENTITY.md` for proposed domain-separated event ID and payload digest encoding plus deterministic golden vectors. Stable journal UUID is an explicit prerequisite because journal-export.v2 does not contain a journal ID. Encoder implementation and Rust/Python parity tests remain pending.
