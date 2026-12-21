@@ -1,0 +1,7 @@
+{
+  "test_only": true,
+  "key_id": "456d7d6548818f5702d5176587dfed2cb78b454c6749e26b018baa90d39bf30f",
+  "public_key": "f41807b8c3c76cb9839e82de75f0cd357bf51fb96f04ea2376c6b9b2b4a39dda",
+  "minimum_epoch": 12,
+  "manifest_sha256": "f1ebef419f58ace5670b9e49b1b4ab40b565ca30e714a21afe85294b53f5d75e"
+}
