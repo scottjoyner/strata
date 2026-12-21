@@ -1,0 +1,32 @@
+[
+  {
+    "assertions":8,"stable_snapshot":"PASS","same_inode_mutation":"REJECTED","path_replacement":"REJECTED","symlink":"UNSUPPORTED_ON_SMB","snapshot_tamper":"REJECTED","size_limit":"REJECTED","group_manifest":"PASS","group_source_drift":"REJECTED","atomic_snapshot":false,"promotion":"HOLD"
+  },
+  {
+    "assertions":8,"stable_snapshot":"PASS","same_inode_mutation":"REJECTED","path_replacement":"REJECTED","symlink":"UNSUPPORTED_ON_SMB","snapshot_tamper":"REJECTED","size_limit":"REJECTED","group_manifest":"PASS","group_source_drift":"REJECTED","atomic_snapshot":false,"promotion":"HOLD"
+  },
+  {
+    "assertions":8,"stable_snapshot":"PASS","same_inode_mutation":"REJECTED","path_replacement":"REJECTED","symlink":"UNSUPPORTED_ON_SMB","snapshot_tamper":"REJECTED","size_limit":"REJECTED","group_manifest":"PASS","group_source_drift":"REJECTED","atomic_snapshot":false,"promotion":"HOLD"
+  },
+  {
+    "assertions":8,"stable_snapshot":"PASS","same_inode_mutation":"REJECTED","path_replacement":"REJECTED","symlink":"UNSUPPORTED_ON_SMB","snapshot_tamper":"REJECTED","size_limit":"REJECTED","group_manifest":"PASS","group_source_drift":"REJECTED","atomic_snapshot":false,"promotion":"HOLD"
+  },
+  {
+    "assertions":8,"stable_snapshot":"PASS","same_inode_mutation":"REJECTED","path_replacement":"REJECTED","symlink":"UNSUPPORTED_ON_SMB","snapshot_tamper":"REJECTED","size_limit":"REJECTED","group_manifest":"PASS","group_source_drift":"REJECTED","atomic_snapshot":false,"promotion":"HOLD"
+  },
+  {
+    "assertions":8,"stable_snapshot":"PASS","same_inode_mutation":"REJECTED","path_replacement":"REJECTED","symlink":"UNSUPPORTED_ON_SMB","snapshot_tamper":"REJECTED","size_limit":"REJECTED","group_manifest":"PASS","group_source_drift":"REJECTED","atomic_snapshot":false,"promotion":"HOLD"
+  },
+  {
+    "assertions":8,"stable_snapshot":"PASS","same_inode_mutation":"REJECTED","path_replacement":"REJECTED","symlink":"UNSUPPORTED_ON_SMB","snapshot_tamper":"REJECTED","size_limit":"REJECTED","group_manifest":"PASS","group_source_drift":"REJECTED","atomic_snapshot":false,"promotion":"HOLD"
+  },
+  {
+    "assertions":8,"stable_snapshot":"PASS","same_inode_mutation":"REJECTED","path_replacement":"REJECTED","symlink":"UNSUPPORTED_ON_SMB","snapshot_tamper":"REJECTED","size_limit":"REJECTED","group_manifest":"PASS","group_source_drift":"REJECTED","atomic_snapshot":false,"promotion":"HOLD"
+  },
+  {
+    "assertions":8,"stable_snapshot":"PASS","same_inode_mutation":"REJECTED","path_replacement":"REJECTED","symlink":"UNSUPPORTED_ON_SMB","snapshot_tamper":"REJECTED","size_limit":"REJECTED","group_manifest":"PASS","group_source_drift":"REJECTED","atomic_snapshot":false,"promotion":"HOLD"
+  },
+  {
+    "assertions":8,"stable_snapshot":"PASS","same_inode_mutation":"REJECTED","path_replacement":"REJECTED","symlink":"UNSUPPORTED_ON_SMB","snapshot_tamper":"REJECTED","size_limit":"REJECTED","group_manifest":"PASS","group_source_drift":"REJECTED","atomic_snapshot":false,"promotion":"HOLD"
+  }
+]
