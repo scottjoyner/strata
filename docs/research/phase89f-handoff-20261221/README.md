@@ -20,3 +20,6 @@ Phase 89F.16C: see `PHASE89F16C_CANONICAL_IDENTITY.md` for proposed domain-separ
 
 
 Phase 89F.16C execution record: the standalone stdlib verifier `verify_phase89f16c_vectors.py` executed on x1-370 and returned `golden_vectors=2/2 PASS`. Event preimage length 87 bytes and payload preimage length 453 bytes; both SHA-256 outputs matched the published vectors. This is byte-encoding qualification only, not Rust/Python parity, source authenticity, or live database qualification. See `PHASE89F16C_EXECUTION.md`.
+
+
+Phase 89F.16D: `PHASE89F16D_JOURNAL_IDENTITY.md` specifies STRJNL02 file-header identity, OS-CSPRNG journal UUID, separate owner-signed manifest, explicit STRJNL01 legacy enrollment without rewriting originals, and journal-export.v3. This is design-only, not implemented or qualified. Existing v1 format has no file-level journal ID; do not infer one from path or zero genesis hash.
