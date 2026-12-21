@@ -1,0 +1,59 @@
+{
+  "phase": "89J",
+  "status": {
+    "synthetic_recursive_qualification": "PASS",
+    "actual_selected_tree_snapshot": "PASS",
+    "production_authorized": false,
+    "promotion": "HOLD"
+  },
+  "synthetic_tests": {
+    "runs": 10,
+    "assertions_per_run": 8,
+    "assertions_total": 80,
+    "nested_submodules": 3,
+    "lfs_payloads": 1,
+    "verified_nested_payloads": true,
+    "missing_lfs": "REJECTED",
+    "corrupt_lfs": "REJECTED",
+    "oversized_lfs": "REJECTED",
+    "dirty_submodule": "REJECTED",
+    "wrong_submodule_origin": "REJECTED"
+  },
+  "actual_tree": {
+    "repository": "/home/scott/worktrees/strata-factory-89f19-20261221",
+    "commit": "7613a26c7dd79db455de0b6b5135091d179ef14f",
+    "root_tree": "a4d5ec029552c52bcf9b8ab8ff574025a4e6e283",
+    "included_paths": [
+      "20-Projects/sensorgraft-trace",
+      "50-Research/computational-verification/strata-factory",
+      "50-Research/magnitude-sdk"
+    ],
+    "files": 111,
+    "bytes": 1578464,
+    "submodules": 0,
+    "lfs_payloads": 0,
+    "verification": "PASS"
+  },
+  "actual_lfs_boundaries": {
+    "tracked_lfs_evidence_files_outside_selection": 2,
+    "local_payloads_available": 0,
+    "capture_result": "REJECTED (lfs-object-missing)",
+    "no_binary_payload_read": true
+  },
+  "provider": {
+    "recursively_pins_submodule_commit_and_tree": true,
+    "checks_gitmodules_url_against_submodule_origin": true,
+    "verifies_git_blob_ids": true,
+    "resolves_lfs_from_local_object_cache_only": true,
+    "rejects_missing_or_corrupt_lfs": true,
+    "production_authorized": false
+  },
+  "limitations": [
+    "relative submodule URLs are not normalized and may be rejected",
+    "submodule payloads must already be initialized locally",
+    "LFS objects must already exist in local Git LFS cache; no network fetch",
+    "Git LFS transfer authentication and remote object server identity not verified",
+    "no complete build/runtime dependency closure",
+    "actual selected research paths contain no submodules or LFS"
+  ]
+}
