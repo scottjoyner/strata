@@ -1,0 +1,131 @@
+{
+  "semantic_rejections": 10,
+  "checks": 268,
+  "decisions": 40,
+  "observations": 6,
+  "faults": [
+    {
+      "point": "before-prepare",
+      "interrupted": {
+        "revision": 14,
+        "pending": 0,
+        "sequence": 2,
+        "match": true
+      },
+      "final": {
+        "revision": 15,
+        "pending": 0,
+        "sequence": 3,
+        "match": true
+      }
+    },
+    {
+      "point": "after-prepare",
+      "interrupted": {
+        "revision": 15,
+        "pending": 1,
+        "sequence": 2,
+        "match": false
+      },
+      "final": {
+        "revision": 15,
+        "pending": 0,
+        "sequence": 3,
+        "match": true
+      }
+    },
+    {
+      "point": "after-local",
+      "interrupted": {
+        "revision": 15,
+        "pending": 1,
+        "sequence": 3,
+        "match": true
+      },
+      "final": {
+        "revision": 15,
+        "pending": 0,
+        "sequence": 3,
+        "match": true
+      }
+    },
+    {
+      "point": "after-ack",
+      "interrupted": {
+        "revision": 15,
+        "pending": 0,
+        "sequence": 3,
+        "match": true
+      },
+      "final": {
+        "revision": 15,
+        "pending": 0,
+        "sequence": 3,
+        "match": true
+      }
+    }
+  ],
+  "role_results": [
+    {
+      "mode": "replay",
+      "checks": 189
+    },
+    {
+      "mode": "recover",
+      "checks": 10
+    },
+    {
+      "mode": "stale",
+      "checks": 1
+    },
+    {
+      "mode": "recover",
+      "checks": 9
+    },
+    {
+      "mode": "stale",
+      "checks": 1
+    },
+    {
+      "mode": "recover",
+      "checks": 9
+    },
+    {
+      "mode": "stale",
+      "checks": 1
+    },
+    {
+      "mode": "recover",
+      "checks": 9
+    },
+    {
+      "mode": "stale",
+      "checks": 1
+    },
+    {
+      "mode": "recover",
+      "checks": 9
+    },
+    {
+      "mode": "stale",
+      "checks": 1
+    },
+    {
+      "mode": "recover",
+      "checks": 9
+    },
+    {
+      "mode": "recover",
+      "checks": 9
+    },
+    {
+      "mode": "stale",
+      "checks": 1
+    },
+    {
+      "mode": "recover",
+      "checks": 9
+    }
+  ],
+  "elapsed_seconds": 15.879581340000186
+}
