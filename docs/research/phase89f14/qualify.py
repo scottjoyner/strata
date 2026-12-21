@@ -33,6 +33,7 @@ def graph(n):
     rows=np.repeat(i,8);cols=rng.integers(0,n,size=n*8,dtype=np.int32);cols[::8]=(i+1)%n
     weights=rng.integers(1,101,size=n*8,dtype=np.int32).astype(np.float64)
     g=csr_matrix((weights,(rows,cols)),shape=(n,n));g.sort_indices();return g
+
 def graph_id(g):
     h=hashlib.sha256(canon(['csr-v1',list(g.shape),g.nnz]))
     for a,dtype in ((g.indptr,'<i4'),(g.indices,'<i4'),(g.data,'<f8')):h.update(np.asarray(a,dtype=dtype).tobytes())
