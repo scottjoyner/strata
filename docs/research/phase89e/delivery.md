@@ -31,3 +31,11 @@ The same research tree (plus NAS index) was committed and pushed to the knowledg
 - 183 tracked files; remote branch head matched the pushed commit.
 
 **Binary evidence limitation:** the original standalone `phase89e_native_verification.zip` (expected SHA-256 `e64b775cb0069ab81e8eab24faea4221ea5d46d33ac5a4d6c91c7532fd062f7f`) was not mounted on the Fleet Commander host and is not included in the NAS tar or the Git source mirror. It remains available as the separate conversation artifact. NAS index and next-agent prompt explicitly mark this as outstanding; do not claim full binary evidence transfer until the archive itself is copied and its exact SHA-256 is verified.
+
+## NAS and knowledge handoff (2026-12-21)
+
+NAS mirror: `/nas/backups/machine-sdk-handoff-20261221/research-branch/`. It contains 177 Git-tracked files from the complete Phase 88 and Phase 89 research-document tree at source commit `12d016aa4de40ce322f46e31543356c329fcba14`; the mirror manifest passed. Aggregate tar: `/nas/backups/machine-sdk-handoff-20261221/phase88-89-research-branch.tar.gz`; SHA-256 `33af4a57e8a318274ff3ecd9d68ccf366d845e9616f34b8ffdc1f7e50ed8f233`; 236 archive entries.
+
+Knowledge repository mirror: `scottjoyner/knowledge`, branch `research/machine-native-sdk-full-handoff-20261221`, commit `04c4f464ecd4e0e39f4d7aaf5dcf6455a04de7c0`; 183 files. Remote head was verified.
+
+The binary `phase89e_native_verification.zip` is NOT yet in NAS/Git. It remains available as the separate conversation artifact; expected SHA-256 `e64b775cb0069ab81e8eab24faea4221ea5d46d33ac5a4d6c91c7532fd062f7f`. Do not claim transfer until the exact archive is copied and its remote digest verified.
