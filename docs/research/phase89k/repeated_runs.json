@@ -1,0 +1,72 @@
+[
+  {
+    "assertions": 19,
+    "signature": "PASS",
+    "wrong_key": "REJECTED",
+    "revocation": "REJECTED",
+    "rollback": "REJECTED"
+  },
+  {
+    "assertions": 19,
+    "signature": "PASS",
+    "wrong_key": "REJECTED",
+    "revocation": "REJECTED",
+    "rollback": "REJECTED"
+  },
+  {
+    "assertions": 19,
+    "signature": "PASS",
+    "wrong_key": "REJECTED",
+    "revocation": "REJECTED",
+    "rollback": "REJECTED"
+  },
+  {
+    "assertions": 19,
+    "signature": "PASS",
+    "wrong_key": "REJECTED",
+    "revocation": "REJECTED",
+    "rollback": "REJECTED"
+  },
+  {
+    "assertions": 19,
+    "signature": "PASS",
+    "wrong_key": "REJECTED",
+    "revocation": "REJECTED",
+    "rollback": "REJECTED"
+  },
+  {
+    "assertions": 19,
+    "signature": "PASS",
+    "wrong_key": "REJECTED",
+    "revocation": "REJECTED",
+    "rollback": "REJECTED"
+  },
+  {
+    "assertions": 19,
+    "signature": "PASS",
+    "wrong_key": "REJECTED",
+    "revocation": "REJECTED",
+    "rollback": "REJECTED"
+  },
+  {
+    "assertions": 19,
+    "signature": "PASS",
+    "wrong_key": "REJECTED",
+    "revocation": "REJECTED",
+    "rollback": "REJECTED"
+  },
+  {
+    "assertions": 19,
+    "signature": "PASS",
+    "wrong_key": "REJECTED",
+    "revocation": "REJECTED",
+    "rollback": "REJECTED"
+  },
+  {
+    "assertions": 19,
+    "signature": "PASS",
+    "wrong_key": "REJECTED",
+    "revocation": "REJECTED",
+    "rollback": "REJECTED"
+  }
+]
