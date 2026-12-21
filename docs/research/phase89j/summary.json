@@ -8,8 +8,8 @@
   },
   "synthetic_tests": {
     "runs": 10,
-    "assertions_per_run": 8,
-    "assertions_total": 80,
+    "assertions_per_run": 10,
+    "assertions_total": 100,
     "nested_submodules": 3,
     "lfs_payloads": 1,
     "verified_nested_payloads": true,
@@ -17,7 +17,9 @@
     "corrupt_lfs": "REJECTED",
     "oversized_lfs": "REJECTED",
     "dirty_submodule": "REJECTED",
-    "wrong_submodule_origin": "REJECTED"
+    "wrong_submodule_origin": "REJECTED",
+    "root_manifest_member_omission": "REJECTED",
+    "nested_manifest_tampering": "REJECTED"
   },
   "actual_tree": {
     "repository": "/home/scott/worktrees/strata-factory-89f19-20261221",
