@@ -1,0 +1,77 @@
+{
+  "schema": "phase89k-signed-snapshot-v1",
+  "algorithm": "Ed25519",
+  "key_id": "a785eed78964be0bb2afff964349cdb6af4843b643d7ea6798b96da741775eb1",
+  "manifest": {
+    "schema": "recursive-source-manifest-v1",
+    "repository": "https://example.invalid/recursive-source.git",
+    "source_ref": "refs/heads/research-fixture",
+    "source_kind": "committed-git-tree",
+    "root_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "root_tree": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "included_paths": [
+      "README.md",
+      "deps",
+      "src"
+    ],
+    "policy_epoch": 12,
+    "records": [
+      {
+        "path": "README.md",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bytes": 8,
+        "git_blob": "1111111111111111111111111111111111111111",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "deps/lfs/data.bin",
+        "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "bytes": 8192,
+        "git_blob": "2222222222222222222222222222222222222222",
+        "kind": "git-lfs",
+        "lfs_oid": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      {
+        "path": "src/main.rs",
+        "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "bytes": 64,
+        "git_blob": "3333333333333333333333333333333333333333",
+        "kind": "file",
+        "lfs_oid": null
+      }
+    ],
+    "files": 3,
+    "bytes": 8264,
+    "submodules": [
+      {
+        "path": "deps/child",
+        "commit": "4444444444444444444444444444444444444444",
+        "tree": "5555555555555555555555555555555555555555",
+        "url": "https://example.invalid/child.git",
+        "manifest_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      },
+      {
+        "path": "deps/lfs",
+        "commit": "6666666666666666666666666666666666666666",
+        "tree": "7777777777777777777777777777777777777777",
+        "url": "https://example.invalid/lfs.git",
+        "manifest_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      },
+      {
+        "path": "deps/lfs/deps/leaf",
+        "commit": "8888888888888888888888888888888888888888",
+        "tree": "9999999999999999999999999999999999999999",
+        "url": "https://example.invalid/leaf.git",
+        "manifest_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      }
+    ],
+    "lfs_oids": [
+      "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    ],
+    "multi_file_atomic_view": true,
+    "production_authorized": false
+  },
+  "manifest_sha256": "134a06f049673b994f90d04b69079ed7ee7cfcc6e57f1555c39be5ab701969bb",
+  "signature": "+TtcLkIKiPP9GM051fjJ0/5zlV6CALMvsvpIH1W7D326w6WmxwnMGbAMXx55LiOT9w1AZEDDsX8S2Ev8ZYsgDw=="
+}
