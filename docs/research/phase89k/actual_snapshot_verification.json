@@ -1,0 +1,14 @@
+{
+  "signature_verification": "PASS",
+  "actual_recursive_snapshot_verification": "PASS",
+  "root_commit": "7613a26c7dd79db455de0b6b5135091d179ef14f",
+  "root_tree": "a4d5ec029552c52bcf9b8ab8ff574025a4e6e283",
+  "files": 111,
+  "bytes": 1578464,
+  "policy_epoch": 12,
+  "manifest_sha256": "f1ebef419f58ace5670b9e49b1b4ab40b565ca30e714a21afe85294b53f5d75e",
+  "key_id": "456d7d6548818f5702d5176587dfed2cb78b454c6749e26b018baa90d39bf30f",
+  "test_only_key": true,
+  "private_key_persisted": false,
+  "production_authorized": false
+}
