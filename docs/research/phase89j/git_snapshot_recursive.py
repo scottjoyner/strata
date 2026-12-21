@@ -131,44 +131,59 @@ def capture(repo,dest,include_paths=None,max_file=64<<20,max_total=512<<20,depth
   if os.path.exists(tmp):os.unlink(tmp)
  return manifest
 def verify(repo,dest):
- repo=pathlib.Path(repo).resolve();dest=pathlib.Path(dest);m=json.loads((dest/"manifest.json").read_text())
- h,t=head(repo)
- if (h,t)!=(m["commit"],m["tree"]):raise SnapshotError("root-revision-drift")
- exp=entries(repo,h);sub={x["path"]:x for x in m["submodules"]}
- # Verify every gitlink independently, including submodules with no files in the selected payload.
- for sp,sr in sub.items():
-  ancestors=sorted((x for x in sub if sp.startswith(x+"/")),key=len,reverse=True)
-  parent_prefix=ancestors[0] if ancestors else ""
-  parent_repo=repo/parent_prefix if parent_prefix else repo
-  rel_path=sp[len(parent_prefix)+1:] if parent_prefix else sp
-  parent_head,_=head(parent_repo); link=entries(parent_repo,parent_head).get(rel_path)
-  if not link or link.get("kind")!="submodule" or link["commit"]!=sr["commit"]:raise SnapshotError("gitlink-pin-drift")
-  child=repo/sp; ch,ct=head(child)
-  if (ch,ct)!=(sr["commit"],sr["tree"]):raise SnapshotError("submodule-revision-drift")
-  mm=modules(parent_repo,parent_head)
-  if rel_path not in mm:raise SnapshotError("submodule-url-missing")
-  origin=run(child,"remote","get-url","origin",check=False)
-  if origin.returncode or not same_url(mm[rel_path],origin.stdout.decode().strip()):raise SnapshotError("submodule-origin-mismatch")
-  nested_manifest=(dest/"submodules"/parent_prefix/"submodules"/rel_path/"manifest.json") if parent_prefix else (dest/"submodules"/sp/"manifest.json")
-  if not nested_manifest.is_file() or hashlib.sha256(json.dumps(json.loads(nested_manifest.read_text()),sort_keys=True,separators=(",",":")).encode()).hexdigest()!=sr["manifest_sha256"]:raise SnapshotError("submodule-manifest-drift")
- for r in m["records"]:
-  obj=(dest/r.get("object_store","objects")/r["sha256"]).read_bytes()
-  if len(obj)!=r["bytes"] or hashlib.sha256(obj).hexdigest()!=r["sha256"]:raise SnapshotError("snapshot-object-corrupt")
-  path=r["path"];root=repo;name=path
-  matches=sorted((sp for sp in sub if path.startswith(sp+"/")),key=len,reverse=True)
-  if matches:
-   sp=matches[0];s=sub[sp];root=repo/sp;name=path[len(sp)+1:]
-   ch,ct=head(root)
-   if (ch,ct)!=(s["commit"],s["tree"]):raise SnapshotError("submodule-revision-drift")
-  v=entries(root,head(root)[0]).get(name)
-  if not v or v["kind"]!="blob" or v["blob"]!=r["git_blob"]:raise SnapshotError("git-blob-pin-drift")
-  raw=run(root,"cat-file","blob",r["git_blob"]).stdout
-  if r["kind"]=="git-lfs":
-   po=lfs_pointer(raw)
-   if not po or po[0]!=r["lfs_oid"] or po[1]!=r["bytes"]:raise SnapshotError("lfs-pointer-drift")
-   lp=gitdir(root)/"lfs"/"objects"/po[0][:2]/po[0][2:4]/po[0]
-   if not lp.is_file() or lp.read_bytes()!=obj:raise SnapshotError("lfs-payload-drift")
-  elif r["kind"]=="symlink-text":
-   if raw!=obj:raise SnapshotError("symlink-text-drift")
-  elif raw!=obj:raise SnapshotError("git-blob-content-drift")
- return m
+ repo=pathlib.Path(repo).resolve();dest=pathlib.Path(dest)
+ def walk(current,store):
+  m=json.loads((store/"manifest.json").read_text())
+  h,t=head(current)
+  if (h,t)!=(m["commit"],m["tree"]):raise SnapshotError("source-revision-drift")
+  all_entries=entries(current,h);selected=m.get("include_paths",["."])
+  chosen=all_entries if selected==["."] else {n:v for n,v in all_entries.items() if any(n==p or n.startswith(p.rstrip("/")+"/") for p in selected)}
+  mods=modules(current,h);expected_records={};expected_subs={}
+  for name,v in sorted(chosen.items()):
+   if v["kind"]=="submodule":
+    url=mods.get(name)
+    if not url:raise SnapshotError("submodule-url-missing")
+    child=current/name
+    if not child.exists():raise SnapshotError("submodule-not-initialized")
+    ch,ct=head(child)
+    if ch!=v["commit"]:raise SnapshotError("submodule-revision-drift")
+    origin=run(child,"remote","get-url","origin",check=False)
+    if origin.returncode or not same_url(url,origin.stdout.decode().strip()):raise SnapshotError("submodule-origin-mismatch")
+    child_store=store/"submodules"/name
+    child_manifest=child_store/"manifest.json"
+    if not child_manifest.is_file():raise SnapshotError("submodule-manifest-missing")
+    raw_manifest=child_manifest.read_bytes()
+    child_summary=walk(child,child_store)
+    expected_subs[name]={"path":name,"url":url,"commit":ch,"tree":ct,"manifest_sha256":hashlib.sha256(json.dumps(child_summary["manifest"],sort_keys=True,separators=(",",":")).encode()).hexdigest()}
+    for k,vv in child_summary["records"].items():
+     expected_records[name+"/"+k]={**vv,"path":name+"/"+k,"object_store":"submodules/"+name+"/"+vv.get("object_store","objects")}
+    for k,vv in child_summary["submodules"].items():
+     expected_subs[name+"/"+k]={**vv,"path":name+"/"+k}
+    continue
+   if v["kind"]!="blob":raise SnapshotError("unsupported-tree-entry")
+   raw=run(current,"cat-file","blob",v["blob"]).stdout
+   ptr=lfs_pointer(raw)
+   if ptr:
+    oid,size=ptr
+    if size>64<<20:raise SnapshotError("lfs-size-limit")
+    lp=gitdir(current)/"lfs"/"objects"/oid[:2]/oid[2:4]/oid
+    if not lp.is_file():raise SnapshotError("lfs-object-missing")
+    data=lp.read_bytes()
+    if len(data)!=size or hashlib.sha256(data).hexdigest()!=oid:raise SnapshotError("lfs-object-corrupt")
+    kind="git-lfs";lfs_oid=oid
+   else:
+    data=raw;kind="symlink-text" if v["mode"]=="120000" else "file";lfs_oid=None
+   sha=hashlib.sha256(data).hexdigest()
+   record={"path":name,"sha256":sha,"bytes":len(data),"git_blob":v["blob"],"mode":v["mode"],"kind":kind,"lfs_oid":lfs_oid,"object_store":"objects"}
+   obj=(store/"objects"/sha)
+   if not obj.is_file():raise SnapshotError("snapshot-object-missing")
+   saved=obj.read_bytes()
+   if saved!=data or len(saved)!=len(data) or hashlib.sha256(saved).hexdigest()!=sha:raise SnapshotError("snapshot-object-corrupt")
+   expected_records[name]=record
+  actual_records={r["path"]:r for r in m.get("records",[])}
+  if len(actual_records)!=len(m.get("records",[])) or actual_records!=expected_records:raise SnapshotError("snapshot-membership-or-record-drift")
+  actual_subs={r["path"]:r for r in m.get("submodules",[])}
+  if len(actual_subs)!=len(m.get("submodules",[])) or actual_subs!=expected_subs:raise SnapshotError("submodule-membership-or-record-drift")
+  if m.get("files")!=len(m.get("records",[])):raise SnapshotError("snapshot-file-count-drift")
+  return {"manifest":m,"records":expected_records,"submodules":expected_subs}
+ return walk(repo,dest)["manifest"]
