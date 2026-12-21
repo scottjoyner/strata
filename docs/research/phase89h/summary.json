@@ -1,0 +1,14 @@
+{
+  "phase": "89H",
+  "filesystem": "SMB2",
+  "capture_attempts": 20,
+  "writer_replacements_per_attempt": 40,
+  "total_path_replacements": 800,
+  "accepted_complete_snapshots": 0,
+  "rejected_races": 20,
+  "torn_or_mixed_accepted_snapshots": 0,
+  "fail_closed": true,
+  "atomic_snapshot_proven": false,
+  "promotion": "HOLD",
+  "production_authorized": false
+}
