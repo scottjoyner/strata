@@ -1,0 +1,52 @@
+[
+  {
+    "run": 1,
+    "assertions": 20,
+    "status": "PASS"
+  },
+  {
+    "run": 2,
+    "assertions": 20,
+    "status": "PASS"
+  },
+  {
+    "run": 3,
+    "assertions": 20,
+    "status": "PASS"
+  },
+  {
+    "run": 4,
+    "assertions": 20,
+    "status": "PASS"
+  },
+  {
+    "run": 5,
+    "assertions": 20,
+    "status": "PASS"
+  },
+  {
+    "run": 6,
+    "assertions": 20,
+    "status": "PASS"
+  },
+  {
+    "run": 7,
+    "assertions": 20,
+    "status": "PASS"
+  },
+  {
+    "run": 8,
+    "assertions": 20,
+    "status": "PASS"
+  },
+  {
+    "run": 9,
+    "assertions": 20,
+    "status": "PASS"
+  },
+  {
+    "run": 10,
+    "assertions": 20,
+    "status": "PASS"
+  }
+]
