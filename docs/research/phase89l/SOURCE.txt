@@ -1,0 +1,10 @@
+Provider implementation repository: https://github.com/scottjoyner/strata
+Provider implementation ref: refs/heads/research/phase88-procedural-memory
+
+Actual signed snapshot source: https://github.com/scottjoyner/knowledge
+Actual signed snapshot ref: refs/heads/research/strata-factory-89f19-20261221
+Actual signed snapshot commit: 7613a26c7dd79db455de0b6b5135091d179ef14f
+Actual signed snapshot tree: a4d5ec029552c52bcf9b8ab8ff574025a4e6e283
+Actual snapshot content: 111 files, 1,578,464 bytes
+Phase 89K test-key ID: 456d7d6548818f5702d5176587dfed2cb78b454c6749e26b018baa90d39bf30f
+No private key persisted. The test key is not production-enrolled.
