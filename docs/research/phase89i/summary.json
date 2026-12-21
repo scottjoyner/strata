@@ -1,0 +1,48 @@
+{
+  "phase": "89I",
+  "status": {
+    "synthetic_qualification": "PASS",
+    "actual_selected_tree_snapshot": "PASS",
+    "production_authorized": false,
+    "promotion": "HOLD"
+  },
+  "repeated_tests": {
+    "runs": 10,
+    "assertions_per_run": 9,
+    "assertions_total": 90
+  },
+  "actual_snapshot": {
+    "repository": "/home/scott/worktrees/strata-factory-89f19-20261221",
+    "commit": "7613a26c7dd79db455de0b6b5135091d179ef14f",
+    "root_tree": "a4d5ec029552c52bcf9b8ab8ff574025a4e6e283",
+    "included_paths": [
+      "20-Projects/sensorgraft-trace",
+      "50-Research/computational-verification/strata-factory",
+      "50-Research/magnitude-sdk"
+    ],
+    "tracked_files": 111,
+    "bytes": 1578464,
+    "atomic_basis": "one immutable Git tree",
+    "working_tree_clean_at_finalization": true,
+    "independent_blob_verification": "PASS"
+  },
+  "provider": {
+    "rejects_dirty_worktree": true,
+    "rejects_unpinned_submodules": true,
+    "verifies_each_git_blob": true,
+    "symlinks_preserved_as_inert_text": true,
+    "lfs_payload_resolution": "NOT IMPLEMENTED"
+  },
+  "environment": {
+    "source_workspace_filesystem": "ext4",
+    "ficlone": "unsupported (EOPNOTSUPP)",
+    "nas_filesystem": "SMB3/CIFS"
+  },
+  "limits": [
+    "snapshot is committed Git content, not uncommitted working-tree bytes",
+    "submodules rejected, not recursively captured",
+    "Git LFS payloads not resolved",
+    "runtime dependency closure not established",
+    "no live Magnitude/SensorGraft execution"
+  ]
+}
