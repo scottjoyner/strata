@@ -1,0 +1,14 @@
+# Phase 89F research handoff
+
+Start here: [SESSION_RESUME.md](SESSION_RESUME.md) preserves the exact next-session reconnect sequence for the existing SensorGraph MCP/SQLite service, Magnitude recovery checkout and resource hold.
+
+[SensorGraph × Magnitude × Strata design](SENSORGRAPH_MAGNITUDE_DESIGN.md) documents system ownership, provenance graph vocabulary, outbox/replay contract, lifecycle economics, stage gates and open risks.
+
+[Full research chronology](HANDOFF.md) covers 89F.14H through the 89F.15D companion, including test scope, numerical findings, limitations and reproduction instructions. [Next-agent prompt](NEXT_AGENT_PROMPT.md) provides the operational task handoff.
+
+Important distinction: SensorGraph is the Hermes-managed SQLite archive/coordination MCP; FleetGraph-RS is a separate Rust/redb property-graph prototype. Do not conflate them. Reuse existing SensorGraph session; do not restart or replace its DB. Magnitude worktree has existing untracked scratch state; preserve it.
+
+No claim of live SensorGraph DB query, integration, production deployment or universal economic superiority is made by this handoff. Latest observed x1-370 SwapFree was 44 KiB; no builds/benchmarks until resource gate recovers.
+
+NAS copy: /nas/research-data/strata-phase89f-handoff-20261221/
+Knowledge mirror pointer: /nas/shared-knowledge-mirror/50-Research/llm-research/Strata-Computational-Knowledge-Handoff-20261221.md
