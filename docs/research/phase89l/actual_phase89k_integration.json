@@ -1,0 +1,15 @@
+{
+  "actual_phase89k_snapshot_signature": "PASS_BEFORE_TEST_REVOCATION",
+  "test_key_id": "456d7d6548818f5702d5176587dfed2cb78b454c6749e26b018baa90d39bf30f",
+  "policy_generation": 2,
+  "minimum_epoch": 13,
+  "trust_revision": 1,
+  "revoked_keys": [
+    "456d7d6548818f5702d5176587dfed2cb78b454c6749e26b018baa90d39bf30f"
+  ],
+  "restart_readback": "PASS",
+  "revoked_signature": "REJECTED",
+  "stale_epoch_without_revocation": "REJECTED",
+  "production_authorized": false,
+  "test_key_added_to_production_trust": false
+}
