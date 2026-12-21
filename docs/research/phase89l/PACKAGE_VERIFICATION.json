@@ -1,0 +1,10 @@
+{
+  "archive": "phase89l_policy_journal.zip",
+  "archive_sha256": "9c33fda7ecaee8897b26762e81ddf68e56b0b85cc31fff57a8b8f8063c5252b0",
+  "archive_bytes": 26531,
+  "fresh_extraction": "PASS",
+  "fresh_extraction_qualification": "200/200 PASS",
+  "fresh_extraction_phase89k_integration": "PASS",
+  "zip_test": "PASS",
+  "production_authorized": false
+}
