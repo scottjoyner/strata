@@ -1,0 +1,20 @@
+{
+  "phase": "89F",
+  "status": "functional qualification PASS; performance promotion HOLD",
+  "runtime_file_bytes": 6812336,
+  "interleaved_microbenchmark": {
+    "rounds": 301,
+    "methods_randomized_within_round": true,
+    "digest_parity_checks": 903,
+    "64KiB": {"median_us": 4547.97, "p95_us": 6221.31, "trimmed_mean_us": 4614.56},
+    "256KiB": {"median_us": 4503.24, "p95_us": 6050.65, "trimmed_mean_us": 4546.79},
+    "1MiB": {"median_us": 4454.07, "p95_us": 6681.57, "trimmed_mean_us": 4507.42}
+  },
+  "full_native_qualification": {
+    "64KiB": {"assertions": 689, "paired_output_decisions": 4608, "independent_output_decisions": 6912, "receipt_digests": 576, "median_context_ms": 4.803784, "charged_total_ms": 1314.295526},
+    "1MiB": {"assertions": 689, "paired_output_decisions": 4608, "independent_output_decisions": 6912, "receipt_digests": 576, "median_context_ms": 5.064699, "charged_total_ms": 1468.637352}
+  },
+  "decision": "retain 64KiB reference buffer; no optimization promoted",
+  "production_authorized": false,
+  "llm_inference_savings_measured": false
+}
