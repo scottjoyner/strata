@@ -1,0 +1,294 @@
+{
+  "loss_results": [
+    {
+      "first": "accept",
+      "statuses": [
+        "unknown",
+        "prepared",
+        "acknowledged"
+      ],
+      "second_status": "acknowledged",
+      "revision": 14,
+      "exact_sequential_state": true,
+      "retry_rejected": true
+    },
+    {
+      "first": "quarantine",
+      "statuses": [
+        "unknown",
+        "prepared",
+        "acknowledged"
+      ],
+      "second_status": "unknown",
+      "revision": 13,
+      "exact_sequential_state": true,
+      "retry_rejected": true
+    }
+  ],
+  "ack_controls": {
+    "invalid_rejected": 4,
+    "historical_repeats": 2
+  },
+  "ack_history_count": 14,
+  "baseline": {
+    "decisions": 16,
+    "observations": 5,
+    "revision": 12
+  },
+  "cases": 10,
+  "ordered_contentions": 6,
+  "crash_contentions": 2,
+  "delayed_ack_cases": 2,
+  "exact_state_matches": 10,
+  "results": [
+    {
+      "first": "accept",
+      "point": "before-prepare",
+      "mode": "normal",
+      "first_reply": {
+        "ok": true
+      },
+      "second_reply": {
+        "ok": true
+      },
+      "revision": 14,
+      "pending": 0,
+      "budget": {
+        "observed": 6
+      },
+      "eligible": [
+        [
+          128,
+          24
+        ]
+      ],
+      "excluded": 2,
+      "exact_sequential_state": true
+    },
+    {
+      "first": "accept",
+      "point": "before-prepare",
+      "mode": "normal",
+      "first_reply": {
+        "ok": true
+      },
+      "second_reply": {
+        "ok": true
+      },
+      "revision": 14,
+      "pending": 0,
+      "budget": {
+        "observed": 6
+      },
+      "eligible": [
+        [
+          128,
+          24
+        ]
+      ],
+      "excluded": 2,
+      "exact_sequential_state": true
+    },
+    {
+      "first": "accept",
+      "point": "before-prepare",
+      "mode": "normal",
+      "first_reply": {
+        "ok": true
+      },
+      "second_reply": {
+        "ok": true
+      },
+      "revision": 14,
+      "pending": 0,
+      "budget": {
+        "observed": 6
+      },
+      "eligible": [
+        [
+          128,
+          24
+        ]
+      ],
+      "excluded": 2,
+      "exact_sequential_state": true
+    },
+    {
+      "first": "quarantine",
+      "point": "before-prepare",
+      "mode": "normal",
+      "first_reply": {
+        "ok": true
+      },
+      "second_reply": {
+        "ok": false,
+        "error": "no active issuer"
+      },
+      "revision": 13,
+      "pending": 0,
+      "budget": {
+        "observed": 5,
+        "pending": 1
+      },
+      "eligible": [
+        [
+          128,
+          24
+        ]
+      ],
+      "excluded": 1,
+      "exact_sequential_state": true
+    },
+    {
+      "first": "quarantine",
+      "point": "before-prepare",
+      "mode": "normal",
+      "first_reply": {
+        "ok": true
+      },
+      "second_reply": {
+        "ok": false,
+        "error": "no active issuer"
+      },
+      "revision": 13,
+      "pending": 0,
+      "budget": {
+        "observed": 5,
+        "pending": 1
+      },
+      "eligible": [
+        [
+          128,
+          24
+        ]
+      ],
+      "excluded": 1,
+      "exact_sequential_state": true
+    },
+    {
+      "first": "quarantine",
+      "point": "before-prepare",
+      "mode": "normal",
+      "first_reply": {
+        "ok": true
+      },
+      "second_reply": {
+        "ok": false,
+        "error": "no active issuer"
+      },
+      "revision": 13,
+      "pending": 0,
+      "budget": {
+        "observed": 5,
+        "pending": 1
+      },
+      "eligible": [
+        [
+          128,
+          24
+        ]
+      ],
+      "excluded": 1,
+      "exact_sequential_state": true
+    },
+    {
+      "first": "accept",
+      "point": "after-prepare",
+      "mode": "crash",
+      "first_reply": {
+        "exit": 23
+      },
+      "second_reply": {
+        "ok": true
+      },
+      "revision": 14,
+      "pending": 0,
+      "budget": {
+        "observed": 6
+      },
+      "eligible": [
+        [
+          128,
+          24
+        ]
+      ],
+      "excluded": 2,
+      "exact_sequential_state": true
+    },
+    {
+      "first": "quarantine",
+      "point": "after-prepare",
+      "mode": "crash",
+      "first_reply": {
+        "exit": 23
+      },
+      "second_reply": {
+        "ok": false,
+        "error": "no active issuer"
+      },
+      "revision": 13,
+      "pending": 0,
+      "budget": {
+        "observed": 5,
+        "pending": 1
+      },
+      "eligible": [
+        [
+          128,
+          24
+        ]
+      ],
+      "excluded": 1,
+      "exact_sequential_state": true
+    },
+    {
+      "first": "accept",
+      "point": "after-local",
+      "mode": "normal",
+      "first_reply": {
+        "ok": true
+      },
+      "second_reply": {
+        "ok": true
+      },
+      "revision": 14,
+      "pending": 0,
+      "budget": {
+        "observed": 6
+      },
+      "eligible": [
+        [
+          128,
+          24
+        ]
+      ],
+      "excluded": 2,
+      "exact_sequential_state": true
+    },
+    {
+      "first": "accept",
+      "point": "after-local",
+      "mode": "newer-pending",
+      "first_reply": {
+        "ok": true
+      },
+      "second_reply": {
+        "ok": true
+      },
+      "revision": 14,
+      "pending": 0,
+      "budget": {
+        "observed": 6
+      },
+      "eligible": [
+        [
+          128,
+          24
+        ]
+      ],
+      "excluded": 2,
+      "exact_sequential_state": true
+    }
+  ],
+  "elapsed_seconds": 39.446710915999574
+}
