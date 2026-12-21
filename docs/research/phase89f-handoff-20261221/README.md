@@ -26,3 +26,6 @@ Phase 89F.16D: `PHASE89F16D_JOURNAL_IDENTITY.md` specifies STRJNL02 file-header 
 
 
 Phase 89F.16E: review of local Magnitude HEAD 90d4a6b SensorGraph signed graph-query evidence v2 draft is now archived in `PHASE89F16E_V2_EVIDENCE_REVIEW.md`. Strengths: Ed25519 signatures, issuer/key epoch/role/scope/audience/freshness checks, canonical body/result hashing and strict size/schema checks. Crucially it keeps snapshot consistency and query replay unverified. Holds: durable source_sequence replay/fork protection, session epoch registry, transaction identity uniqueness, independent snapshot/query replay, key rotation/revocation and JSON canonicalization edge cases. No tests/builds/live DB operations; local WIP was not modified. Swap 88 KiB and I/O elevated.
+
+
+Phase 89F.16F: `PHASE89F16F_REPLAY_STATE.md` specifies durable per-stream anti-replay state keyed by issuer/key epoch/namespace/source/session identity. Exact same-sequence+same digest is idempotent; same sequence+different digest is fork conflict; lower sequence is stale replay; transaction ID uniqueness, session epoch registry and independent rollback anchor are required. Atomic receipt+stream-head commit and ACK-after-readback. Design-only; no code/tests/live DB operations.
