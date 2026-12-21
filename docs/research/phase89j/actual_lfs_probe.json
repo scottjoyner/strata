@@ -1,0 +1,6 @@
+{
+  "tracked_lfs_evidence_files_outside_selection": 2,
+  "local_payloads_available": 0,
+  "capture_result": "REJECTED (lfs-object-missing)",
+  "no_binary_payload_read": true
+}
