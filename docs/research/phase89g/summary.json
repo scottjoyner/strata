@@ -1,0 +1,32 @@
+{
+  "phase": "89G",
+  "environment": {
+    "filesystem": "SMB2",
+    "ficlone": "unsupported (EOPNOTSUPP)",
+    "symlink_creation": "unsupported (EOPNOTSUPP)",
+    "memory_available_mib": 31369,
+    "swap_free_mib": 12
+  },
+  "qualification": {
+    "assertions_passed": 8,
+    "stable_capture": "PASS",
+    "same_inode_mutation": "REJECTED",
+    "path_replacement": "REJECTED",
+    "oversized_input": "REJECTED",
+    "content_addressed_group": "PASS",
+    "stored_object_tampering": "REJECTED",
+    "group_source_drift": "REJECTED",
+    "failed_group_manifest_published": false,
+    "symlink_control": "NOT_QUALIFIED_ON_SMB",
+    "atomic_snapshot": false
+  },
+  "implementation": {
+    "read_chunk_bytes": 65536,
+    "default_source_limit_bytes": 1048576,
+    "rehash_every_source_after_copy": true,
+    "verify_sha256_on_every_snapshot_read": true
+  },
+  "promotion": "HOLD",
+  "production_authorized": false,
+  "cross_host_qualified": false
+}
