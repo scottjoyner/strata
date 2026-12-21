@@ -35,3 +35,6 @@ Latest continuation: read PHASE89F16A_INTERFACE_RECONCILIATION.md. Critical dist
 Phase 89F.16B continuation: read `PHASE89F16B_PAGE_CONTINUITY.md`. Source `ReceiptJournal::export_batch` uses `after_sequence` as exclusive cursor; `next_sequence` is last included sequence, so pass it to the next call. `anchor_hash` must equal prior accepted chain hash. The export has no stable `source_journal_id`; provision immutable identity externally. `journal_head` may advance as source appends records. Store page projection and consumer cursor atomically.
 
 Phase 89F.16C: see `PHASE89F16C_CANONICAL_IDENTITY.md` for proposed domain-separated event ID and payload digest encoding plus deterministic golden vectors. Stable journal UUID is an explicit prerequisite because journal-export.v2 does not contain a journal ID. Encoder implementation and Rust/Python parity tests remain pending.
+
+
+Phase 89F.16D: `PHASE89F16D_JOURNAL_IDENTITY.md` specifies STRJNL02 file-header identity, OS-CSPRNG journal UUID, separate owner-signed manifest, explicit STRJNL01 legacy enrollment without rewriting originals, and journal-export.v3. This is design-only, not implemented or qualified. Existing v1 format has no file-level journal ID; do not infer one from path or zero genesis hash.
