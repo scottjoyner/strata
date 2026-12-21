@@ -1,0 +1,500 @@
+{
+  "schema": "phase89k-signed-snapshot-v1",
+  "algorithm": "Ed25519",
+  "key_id": "456d7d6548818f5702d5176587dfed2cb78b454c6749e26b018baa90d39bf30f",
+  "manifest": {
+    "schema": "recursive-source-manifest-v1",
+    "repository": "https://github.com/scottjoyner/knowledge",
+    "source_ref": "refs/heads/research/strata-factory-89f19-20261221",
+    "source_kind": "committed-git-tree",
+    "root_commit": "7613a26c7dd79db455de0b6b5135091d179ef14f",
+    "root_tree": "a4d5ec029552c52bcf9b8ab8ff574025a4e6e283",
+    "included_paths": [
+      "20-Projects/sensorgraft-trace",
+      "50-Research/computational-verification/strata-factory",
+      "50-Research/magnitude-sdk"
+    ],
+    "policy_epoch": 12,
+    "records": [
+      {
+        "path": "20-Projects/sensorgraft-trace/BENCHMARK-2026-11-04.md",
+        "sha256": "8c876fecc9d4171acf0409b3472fc0455d282fb2324386689a7baac35e2a8e4e",
+        "bytes": 5277,
+        "git_blob": "289d0201b79014a0ac88be1f38185511899ce4ab",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "20-Projects/sensorgraft-trace/COLD-PATH-SOURCE-AUDIT-2026-11-04.md",
+        "sha256": "a01f80fe300f434353fea7e564cb24bc675e82819b87af84672b1af7cac8d0e9",
+        "bytes": 3107,
+        "git_blob": "d08d04cbe99ed642c0473a288ffc92b2563f0001",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "20-Projects/sensorgraft-trace/OPTIMIZATION-ROUND1-2026-11-04.md",
+        "sha256": "8d1be38b457253611a6ecd279c44082e509037a0177a059454e8d9e9333a384b",
+        "bytes": 3357,
+        "git_blob": "ff22f9a1528c0683e4cc80b36a9c550a8e038e79",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "20-Projects/sensorgraft-trace/OPTIMIZATION-ROUND2-2026-11-04.md",
+        "sha256": "8723e1022c141cd7e9f3b18e8745c1a5079ca3b77ad86c36a28f84a6ff52d747",
+        "bytes": 2391,
+        "git_blob": "cd4524e18854719e71457a219b5dd0d3e6664ec5",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "20-Projects/sensorgraft-trace/OPTIMIZATION-ROUND3-2026-11-04.md",
+        "sha256": "64ad92b6a0da66d0866136070e58c51136fcd865387e2b6e0f9c2ab224ab695c",
+        "bytes": 3013,
+        "git_blob": "8b1f7fbbfb95b2bf1775995de03283dd75d65bdd",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "20-Projects/sensorgraft-trace/OPTIMIZATION-ROUND4-2026-11-04.md",
+        "sha256": "da79a45760f5481a45c682aec5ec4c1975f2d50d561473aeea1b30d1fa0981cf",
+        "bytes": 2592,
+        "git_blob": "b41ef64fa04bc19396c6753d7ca4402ee7a46133",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "20-Projects/sensorgraft-trace/README.md",
+        "sha256": "c1e44c6af9266f6c7ceaa7902e737bacf4f619e3cbe62e263e7f907c42994331",
+        "bytes": 9698,
+        "git_blob": "c13a5bd5d703a7aac264f1e81afbe1b051edf4c6",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "20-Projects/sensorgraft-trace/benchmarks/benchmark_mcp_memory.py",
+        "sha256": "52abb702a8cde206ec51172f477d59a134f9e93acec345b25b943451a476a8fe",
+        "bytes": 4718,
+        "git_blob": "4591fd4f3ea3728f53b2a7fbcb3fc32246378b7f",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "20-Projects/sensorgraft-trace/benchmarks/test_catalog_protocol_smoke.py",
+        "sha256": "cb8c4bd7c7ab47217b0d7ff17ba70d1399d861c51830349312b7cfab34079d89",
+        "bytes": 3421,
+        "git_blob": "e9a88d14d897417b921e184e85056b171293742a",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "20-Projects/sensorgraft-trace/patches/0001-catalog-result-cache.patch",
+        "sha256": "f78147fd2b028b28977e5737e52c96138bec7ca44287a397936a6031912824a8",
+        "bytes": 2800,
+        "git_blob": "e403996aa5b95585ae92f3882a0510a8ce510103",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "20-Projects/sensorgraft-trace/patches/0002-parallel-independent-recall.patch",
+        "sha256": "70879ba7912213607a6938e953e329d3c7780d4e37e77f2da9e8aba6fcd37d4b",
+        "bytes": 980,
+        "git_blob": "894f9524eaaedff2f84d4457ca0c19d1d6960b77",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "20-Projects/sensorgraft-trace/patches/0003-persistent-adapter-protocol.patch",
+        "sha256": "5fb140e8df5824946a0083826d8bb2527ef9e059fe594b5b7e29cef5ff478e0b",
+        "bytes": 1340,
+        "git_blob": "25f33368983cd0e3427d1e2b4bca7bed36988654",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "20-Projects/sensorgraft-trace/review_gate.sh",
+        "sha256": "e06804e3aaeca0a44942ccdde69213f6add7b0b296a25e100d7b45f9b8acec7b",
+        "bytes": 1228,
+        "git_blob": "bf633744994ccfcf0736f44aa61bc8936e54357d",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/ADDENDUM-MANIFEST-89F19.sha256",
+        "sha256": "f16cf0374054c43f703d8e68d50ea06e04be66756e2c54607d1638800502088e",
+        "bytes": 2024,
+        "git_blob": "24901d96a76c1bfd57e9559818abf771b316d59a",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/CONTINUE-HERE.md",
+        "sha256": "88c518cad506b7f090c2ae1d9b09f9e3c4956918430ba1cfa2f82cdada212529",
+        "bytes": 2395,
+        "git_blob": "e0f4455cc2df385a2f483ba26272e26281470c35",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/CONTINUE-ITERATION-174.md",
+        "sha256": "f21dc2ec89a4d5e10c4fbf86187d9c8511e5a5a72d9adcb2aca48e348848ed62",
+        "bytes": 1476,
+        "git_blob": "1b27ec30b9d7e5e35ff418ff4391ae706af55274",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/HANDOFF-ADDENDUM-89F19.md",
+        "sha256": "3d7aec7de42d65f4b426602d2269d91cf14966e98db74c71ccce065d97cfa742",
+        "bytes": 2591,
+        "git_blob": "62e9a1982953ba5fb2119fc5de6de60da3076059",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/HANDOFF.md",
+        "sha256": "4c7726f1e735eae01c3bd16153fde685af946125cce2e732a59f78c3c361ceed",
+        "bytes": 14009,
+        "git_blob": "e91d45e84271a86aec1c235754455b8308f6bf4f",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/ITERATION-158.md",
+        "sha256": "7c8131db9be176ecce29e8c243fc53101c95ad64bd2d637c83301c452fa25033",
+        "bytes": 4865,
+        "git_blob": "50324251bd7df52fd9643bd132d5b79785b5dc1b",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/ITERATION-159-PLAN.md",
+        "sha256": "a304d3e2b4d0365ff75dd430d6b523168a61d3199e4c7587a87145ab022e833d",
+        "bytes": 3149,
+        "git_blob": "c1bfa6ea4366a7ffd5165b6c6b2554a5c065e656",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/NAS-ARCHIVE-INDEX.md",
+        "sha256": "5d3b23c5680e594acdda9f3970aeb581a9e4237524b5a8035dd4b15a5c45949f",
+        "bytes": 7090,
+        "git_blob": "3ee2998c00ebba5768df6bae1d67ead142a58ec1",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/RESEARCH-REVIEW-ITERATION-158.md",
+        "sha256": "25338fe5564ab3348a253243f98a447e1d5dd9f00526f039524eb8bdd8784949",
+        "bytes": 2778,
+        "git_blob": "1862458a9c471c6f716f039be8d43ec86b3e8232",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/SESSION-CONTINUITY-89F19.md",
+        "sha256": "f1b7bd6dd6d271fb3ab977c22322d98b9e94c3b2419b846af983a84565e02fb9",
+        "bytes": 1119,
+        "git_blob": "cc7e3189942bb1b59797dc3cefa7d6282bef6612",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v152-horizon.XgeYwkr4/SHA256SUMS",
+        "sha256": "4a1c0082b844c656aec9e69d9c736b62b8a3367f217d2af829d9a5ff56879004",
+        "bytes": 311,
+        "git_blob": "c221d83c2e6a7b345a60670ca2dc6d88a3801a15",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v152-horizon.XgeYwkr4/horizon.py",
+        "sha256": "a7a7c4b576d8c5a59d727dcbf9453c723000a886cbb6bff0bddd5f4eb879dec9",
+        "bytes": 400,
+        "git_blob": "a469eff3a8bf8f09b383ed4bbd2af020cdcbef93",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v152-horizon.XgeYwkr4/receipts.json",
+        "sha256": "1e14f5ec9205c25cf530e751a6842eb082237c58ada9f425f55ea839b1f20f50",
+        "bytes": 272717,
+        "git_blob": "c9edfb5a974a720602994eeae7118d941726bc22",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v152-horizon.XgeYwkr4/replay.py",
+        "sha256": "a8646f30a0cb5244bb58ff42a396f18eff6911e106ad3af4d7e824259247978e",
+        "bytes": 3519,
+        "git_blob": "78d65e1cc76120b39a34d170dfc9d7cbe610f910",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v152-horizon.XgeYwkr4/result.json",
+        "sha256": "9e054fa14267c80c5dc727dd44f038c3fd82cda7d33b20c766010b0d76a72497",
+        "bytes": 2184,
+        "git_blob": "5136fbd44b45b2d510ad1bea0e6d98a36808f6e1",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v152b-recurrence.8YAVP0Sv/SHA256SUMS",
+        "sha256": "1b62d6253165cf53cc94dfd38be2c95ba2172bd9b80e0fc48d4d6e5a21f8fe73",
+        "bytes": 311,
+        "git_blob": "65c5b9b6be0b35b1d489ca9f03a09586aedf6e40",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v152b-recurrence.8YAVP0Sv/horizon.py",
+        "sha256": "644403da210531936c403f663e0944d302b8c45040cfb84e65b41862ce44ba7a",
+        "bytes": 866,
+        "git_blob": "efa7e869be9b58b4767c4893986ac88fa79194cd",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v152b-recurrence.8YAVP0Sv/receipts.json",
+        "sha256": "a2215be90af8835621f2851410950d2ec54c9151649d01ec3904ebfa00ef016a",
+        "bytes": 455075,
+        "git_blob": "55a5b29a0b49c1ed2e5b8b6d6fc694ba2f59f1cd",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v152b-recurrence.8YAVP0Sv/replay.py",
+        "sha256": "f30df10ff9c490ce86f590d6a830f34d2ff9449321f009bb1d4264faab60db50",
+        "bytes": 3556,
+        "git_blob": "68c152359955aa84a9264c722f8a6c91815032f1",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v152b-recurrence.8YAVP0Sv/result.json",
+        "sha256": "0b5c20acb18d829efa5f7b272a7c5c2ce63427c37c9dd43ce6383af6d7c1bc6f",
+        "bytes": 3521,
+        "git_blob": "15224961ea2d96a577ae74327aaa014c2223f875",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v152c-generalization.szUUJyK6/SHA256SUMS",
+        "sha256": "aa4d224345b73eca3e8b69dd7ad8a16990d5940fb27ba9679fb2589d412e8c30",
+        "bytes": 404,
+        "git_blob": "f95061bfa2617517a5f49016ddd5769cd023394a",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v152c-generalization.szUUJyK6/heldout-receipts.json",
+        "sha256": "f4b6c117abad6049826423724643ffbba2468f758ea97b2e7dd9024ea905fa4a",
+        "bytes": 305415,
+        "git_blob": "2f170c2d3dcf2cb0c3ab92126bbcc4717acfd46f",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v152c-generalization.szUUJyK6/heldout-result.json",
+        "sha256": "403cada55ed89b38194d6d2ea89cb35873aa2bc26f704f5cc755b6ed64df559c",
+        "bytes": 4881,
+        "git_blob": "2fb320560400a7b1ea4c834f1be3dd986f43afaa",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v152c-generalization.szUUJyK6/heldout.py",
+        "sha256": "ae4949f0fef5c819cf6a5022aacb3a453297c6508e9350f9f6fb3ab5d8059615",
+        "bytes": 2821,
+        "git_blob": "1e2036969204cba9e0cd99feb59dd48f6dfc0505",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v152c-generalization.szUUJyK6/horizon.py",
+        "sha256": "644403da210531936c403f663e0944d302b8c45040cfb84e65b41862ce44ba7a",
+        "bytes": 866,
+        "git_blob": "efa7e869be9b58b4767c4893986ac88fa79194cd",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v152c-generalization.szUUJyK6/replay.py",
+        "sha256": "f30df10ff9c490ce86f590d6a830f34d2ff9449321f009bb1d4264faab60db50",
+        "bytes": 3556,
+        "git_blob": "68c152359955aa84a9264c722f8a6c91815032f1",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v153-ledger-ext4.GHbGUda2/SHA256SUMS",
+        "sha256": "eeb274d8e24f28dc77e90340c7c3a7e318a5304b968a8e6bc6215ecec062f62c",
+        "bytes": 231,
+        "git_blob": "5a6e95dbef7cd37bec007ecbf1708efeb31d088b",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v153-ledger-ext4.GHbGUda2/ledger.py",
+        "sha256": "da38d060f69491f0709c9d15245446274dcd2d81b8605759c09f09f17c30ee41",
+        "bytes": 3216,
+        "git_blob": "dc047a8396c86c877e95ca27cd36cc8245f020b9",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v153-ledger-ext4.GHbGUda2/qualify.py",
+        "sha256": "298638ba147df6a081cd5c9c3b7814c14768e0b1ff0a1a7f4d54b45f35670987",
+        "bytes": 4096,
+        "git_blob": "712226321e499bb96b28dd9cecd0f2344e0b4eaa",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v153-ledger-ext4.GHbGUda2/result.json",
+        "sha256": "288065b5f4cf833af08a8d8723d677e6a72280191e8aa0ec7ba8b28b7e5f2604",
+        "bytes": 249,
+        "git_blob": "dd3e180d8ee8a0680478d82b471616e6d18c9481",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v153-ledger-retry.L3OWxEBE/SHA256SUMS",
+        "sha256": "46413a25bc92ed51a728d560a6ff9d3e98dadf5ea350d193da41c701861c4d9f",
+        "bytes": 231,
+        "git_blob": "ee57269c3e8e2dab975068a9cd15d083824e5f14",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v153-ledger-retry.L3OWxEBE/ledger.py",
+        "sha256": "da38d060f69491f0709c9d15245446274dcd2d81b8605759c09f09f17c30ee41",
+        "bytes": 3216,
+        "git_blob": "dc047a8396c86c877e95ca27cd36cc8245f020b9",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v153-ledger-retry.L3OWxEBE/qualify.py",
+        "sha256": "e691e69295f476fa637f24e5499077990e64f47a5d37dc4da8c6dbc7c40c8cb5",
+        "bytes": 4099,
+        "git_blob": "d37102d0dfe7b3ee9d54b39b54635965f8e6de22",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v153-ledger-retry.L3OWxEBE/result.json",
+        "sha256": "288065b5f4cf833af08a8d8723d677e6a72280191e8aa0ec7ba8b28b7e5f2604",
+        "bytes": 249,
+        "git_blob": "dd3e180d8ee8a0680478d82b471616e6d18c9481",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v153b-executor.FjpomHRD/SHA256SUMS",
+        "sha256": "590e823767e530d32388a3e35c4014495421d404fb1a1164ae6a77c90e3bc9c9",
+        "bytes": 309,
+        "git_blob": "7ce19ec597fd64d3136eb52e2edef6c5729c9ab8",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v153b-executor.FjpomHRD/executor.py",
+        "sha256": "1c41a60655a6858698b64cfc5da2440faadb481654a64a30a8cda7544b0f67a0",
+        "bytes": 3669,
+        "git_blob": "b7f2f6d688f32853855f542c0230b1c18c2df616",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v153b-executor.FjpomHRD/ledger.py",
+        "sha256": "da38d060f69491f0709c9d15245446274dcd2d81b8605759c09f09f17c30ee41",
+        "bytes": 3216,
+        "git_blob": "dc047a8396c86c877e95ca27cd36cc8245f020b9",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v153b-executor.FjpomHRD/qualify.py",
+        "sha256": "cb9fe8f8ce241aa2f2dd5eae577e728e2ff64c4659bcb3736e0aeaf612f4eaba",
+        "bytes": 3661,
+        "git_blob": "219efd0fe8db6ef4adee38af73d36c571a4201ae",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v153b-executor.FjpomHRD/result.json",
+        "sha256": "7d6bf701ae27ff1b8a4038aa2761e9b60e91b0dc9dcb844d3fe6cb31128a06e3",
+        "bytes": 395,
+        "git_blob": "56428919591174c54aca2365ca2a4b9a335dada1",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v154-knowledge.X2k3CSVN/SHA256SUMS",
+        "sha256": "357d43bf8ee225cc475d39c3e4fe463c275122c9697704febde754fb2e0a051b",
+        "bytes": 388,
+        "git_blob": "be27ee5ae0af58c3f2eeaba96af5d86a033505f9",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v154-knowledge.X2k3CSVN/executor.py",
+        "sha256": "1c41a60655a6858698b64cfc5da2440faadb481654a64a30a8cda7544b0f67a0",
+        "bytes": 3669,
+        "git_blob": "b7f2f6d688f32853855f542c0230b1c18c2df616",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v154-knowledge.X2k3CSVN/knowledge.py",
+        "sha256": "9e53a025b2e4ea0ce4c5323037825b2b3537311487f408425eda3529bd9ecd4f",
+        "bytes": 4379,
+        "git_blob": "68f556d0a5f6ea7eaed9a101dde571df153f3e69",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v154-knowledge.X2k3CSVN/ledger.py",
+        "sha256": "da38d060f69491f0709c9d15245446274dcd2d81b8605759c09f09f17c30ee41",
+        "bytes": 3216,
+        "git_blob": "dc047a8396c86c877e95ca27cd36cc8245f020b9",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v154-knowledge.X2k3CSVN/qualify.py",
+        "sha256": "3f33ec0c60135a16078c553e1fccc96e9ec808135341c648830ba7b4757312d4",
+        "bytes": 4660,
+        "git_blob": "32856641203fa0156b3c8edcea6670e6a3744f33",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v154-knowledge.X2k3CSVN/result.json",
+        "sha256": "3bf60680c1f3e8678e2fc26363ba3b99c075fb659518ea9e7b0baa7d1838a650",
+        "bytes": 390,
+        "git_blob": "772f21610ceb24d5fa0f92e41ef94db944a370b8",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v155-scheduler.ds9GBvcJ/SHA256SUMS",
+        "sha256": "e9c0e27ba749850788b1ead4bfc620734ea5963df3e48657edb39fa52d7993c4",
+        "bytes": 547,
+        "git_blob": "ca986c418d02f53de2b97d5665a2fee9b8792c94",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v155-scheduler.ds9GBvcJ/executor.py",
+        "sha256": "1c41a60655a6858698b64cfc5da2440faadb481654a64a30a8cda7544b0f67a0",
+        "bytes": 3669,
+        "git_blob": "b7f2f6d688f32853855f542c0230b1c18c2df616",
+        "kind": "file",
+        "lfs_oid": null
+      },
+      {
+        "path": "50-Research/computational-verification/strata-factory/iterations/strata-factory-v155-scheduler.ds9GBvcJ/knowledge.py",
