@@ -1,0 +1,5 @@
+Repository: https://github.com/scottjoyner/strata
+Branch: research/phase88-procedural-memory
+Pinned source HEAD: ced564983c011e1c95a9b22a73a58fc1a2408599
+Actual source commit: 7613a26c7dd79db455de0b6b5135091d179ef14f
+Actual source tree: a4d5ec029552c52bcf9b8ab8ff574025a4e6e283
