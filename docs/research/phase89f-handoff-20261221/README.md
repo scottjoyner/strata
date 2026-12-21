@@ -12,3 +12,6 @@ No claim of live SensorGraph DB query, integration, production deployment or uni
 
 NAS copy: /nas/research-data/strata-phase89f-handoff-20261221/
 Knowledge mirror pointer: /nas/shared-knowledge-mirror/50-Research/llm-research/Strata-Computational-Knowledge-Handoff-20261221.md
+
+
+Phase 89F.16B: `PHASE89F16B_PAGE_CONTINUITY.md` documents exact page cursor semantics and projection ledger. Provision a stable source journal ID separately; validate anchor hashes, contiguous records and atomic cursor commits. `next_sequence` is the last included sequence.
