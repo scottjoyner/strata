@@ -1,0 +1,9 @@
+Provider implementation repository: https://github.com/scottjoyner/strata
+Provider implementation ref: refs/heads/research/phase88-procedural-memory
+
+Actual signed snapshot repository: https://github.com/scottjoyner/knowledge
+Actual signed snapshot ref: refs/heads/research/strata-factory-89f19-20261221
+Actual snapshot commit: 7613a26c7dd79db455de0b6b5135091d179ef14f
+Actual snapshot root tree: a4d5ec029552c52bcf9b8ab8ff574025a4e6e283
+Actual snapshot files: 111
+Actual snapshot bytes: 1578464
