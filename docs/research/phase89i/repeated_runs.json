@@ -1,0 +1,122 @@
+[
+  {
+    "assertions": 9,
+    "immutable_commit_tree": "PASS",
+    "post_capture_worktree_mutation": "isolated",
+    "dirty_checkout": "REJECTED",
+    "new_commit": "new snapshot identity",
+    "concurrent_worktree_mutation": "REJECTED_AS_CURRENT",
+    "unpinned_submodule": "REJECTED",
+    "object_tampering": "REJECTED",
+    "production_authorized": false,
+    "promotion": "HOLD"
+  },
+  {
+    "assertions": 9,
+    "immutable_commit_tree": "PASS",
+    "post_capture_worktree_mutation": "isolated",
+    "dirty_checkout": "REJECTED",
+    "new_commit": "new snapshot identity",
+    "concurrent_worktree_mutation": "REJECTED_AS_CURRENT",
+    "unpinned_submodule": "REJECTED",
+    "object_tampering": "REJECTED",
+    "production_authorized": false,
+    "promotion": "HOLD"
+  },
+  {
+    "assertions": 9,
+    "immutable_commit_tree": "PASS",
+    "post_capture_worktree_mutation": "isolated",
+    "dirty_checkout": "REJECTED",
+    "new_commit": "new snapshot identity",
+    "concurrent_worktree_mutation": "REJECTED_AS_CURRENT",
+    "unpinned_submodule": "REJECTED",
+    "object_tampering": "REJECTED",
+    "production_authorized": false,
+    "promotion": "HOLD"
+  },
+  {
+    "assertions": 9,
+    "immutable_commit_tree": "PASS",
+    "post_capture_worktree_mutation": "isolated",
+    "dirty_checkout": "REJECTED",
+    "new_commit": "new snapshot identity",
+    "concurrent_worktree_mutation": "REJECTED_AS_CURRENT",
+    "unpinned_submodule": "REJECTED",
+    "object_tampering": "REJECTED",
+    "production_authorized": false,
+    "promotion": "HOLD"
+  },
+  {
+    "assertions": 9,
+    "immutable_commit_tree": "PASS",
+    "post_capture_worktree_mutation": "isolated",
+    "dirty_checkout": "REJECTED",
+    "new_commit": "new snapshot identity",
+    "concurrent_worktree_mutation": "REJECTED_AS_CURRENT",
+    "unpinned_submodule": "REJECTED",
+    "object_tampering": "REJECTED",
+    "production_authorized": false,
+    "promotion": "HOLD"
+  },
+  {
+    "assertions": 9,
+    "immutable_commit_tree": "PASS",
+    "post_capture_worktree_mutation": "isolated",
+    "dirty_checkout": "REJECTED",
+    "new_commit": "new snapshot identity",
+    "concurrent_worktree_mutation": "REJECTED_AS_CURRENT",
+    "unpinned_submodule": "REJECTED",
+    "object_tampering": "REJECTED",
+    "production_authorized": false,
+    "promotion": "HOLD"
+  },
+  {
+    "assertions": 9,
+    "immutable_commit_tree": "PASS",
+    "post_capture_worktree_mutation": "isolated",
+    "dirty_checkout": "REJECTED",
+    "new_commit": "new snapshot identity",
+    "concurrent_worktree_mutation": "REJECTED_AS_CURRENT",
+    "unpinned_submodule": "REJECTED",
+    "object_tampering": "REJECTED",
+    "production_authorized": false,
+    "promotion": "HOLD"
+  },
+  {
+    "assertions": 9,
+    "immutable_commit_tree": "PASS",
+    "post_capture_worktree_mutation": "isolated",
+    "dirty_checkout": "REJECTED",
+    "new_commit": "new snapshot identity",
+    "concurrent_worktree_mutation": "REJECTED_AS_CURRENT",
+    "unpinned_submodule": "REJECTED",
+    "object_tampering": "REJECTED",
+    "production_authorized": false,
+    "promotion": "HOLD"
+  },
+  {
+    "assertions": 9,
+    "immutable_commit_tree": "PASS",
+    "post_capture_worktree_mutation": "isolated",
+    "dirty_checkout": "REJECTED",
+    "new_commit": "new snapshot identity",
+    "concurrent_worktree_mutation": "REJECTED_AS_CURRENT",
+    "unpinned_submodule": "REJECTED",
+    "object_tampering": "REJECTED",
+    "production_authorized": false,
+    "promotion": "HOLD"
+  },
+  {
+    "assertions": 9,
+    "immutable_commit_tree": "PASS",
+    "post_capture_worktree_mutation": "isolated",
+    "dirty_checkout": "REJECTED",
+    "new_commit": "new snapshot identity",
+    "concurrent_worktree_mutation": "REJECTED_AS_CURRENT",
+    "unpinned_submodule": "REJECTED",
+    "object_tampering": "REJECTED",
+    "production_authorized": false,
+    "promotion": "HOLD"
+  }
+]
