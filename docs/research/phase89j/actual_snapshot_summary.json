@@ -1,0 +1,15 @@
+{
+  "repository": "/home/scott/worktrees/strata-factory-89f19-20261221",
+  "commit": "7613a26c7dd79db455de0b6b5135091d179ef14f",
+  "root_tree": "a4d5ec029552c52bcf9b8ab8ff574025a4e6e283",
+  "included_paths": [
+    "20-Projects/sensorgraft-trace",
+    "50-Research/computational-verification/strata-factory",
+    "50-Research/magnitude-sdk"
+  ],
+  "files": 111,
+  "bytes": 1578464,
+  "submodules": 0,
+  "lfs_payloads": 0,
+  "verification": "PASS"
+}
