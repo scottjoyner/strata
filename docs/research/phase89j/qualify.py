@@ -33,6 +33,19 @@ def trial(root):
  check({x["path"] for x in m["submodules"]}=={"deps/child","deps/lfs","deps/lfs/deps/leaf"} and any(r["kind"]=="git-lfs" for r in m["records"]),"recursive nested modules and LFS");passed+=1
  check(any(r["path"]=="deps/lfs/deps/leaf/leaf.txt" for r in m["records"]),"nested submodule file");passed+=1
  verify(parent,dest);passed+=1
+ # Omitted root records must not be accepted as a complete snapshot.
+ root_manifest=dest/"manifest.json"; original=root_manifest.read_bytes(); altered=json.loads(original); altered["records"]=altered["records"][:-1]; root_manifest.write_text(json.dumps(altered))
+ try:verify(parent,dest)
+ except SnapshotError as e:check(str(e)=="snapshot-membership-or-record-drift","root record omission");passed+=1
+ else:raise AssertionError("incomplete root manifest accepted")
+ root_manifest.write_bytes(original)
+ # A nested submodule manifest is independently complete and hash-bound.
+ nested_manifest=dest/"submodules/deps/lfs/manifest.json"; nested_original=nested_manifest.read_bytes(); nested=json.loads(nested_original); nested["records"]=nested["records"][:-1]; nested_manifest.write_text(json.dumps(nested))
+ try:verify(parent,dest)
+ except SnapshotError:passed+=1
+ else:raise AssertionError("tampered nested manifest accepted")
+ nested_manifest.write_bytes(nested_original)
+ verify(parent,dest)
  # Child worktree drift is refused.
  with open(parent/"deps/child/lib/x.rs","a") as f:f.write("dirty\n")
  try:capture(parent,root/"dirty")
@@ -66,7 +79,7 @@ def main():
  for i in range(10):
   root=pathlib.Path(tempfile.mkdtemp(prefix="phase89j-",dir="/home/scott"))
   passed,meta=trial(root);rows.append({"assertions":passed,**meta})
- assert all(x["assertions"]==8 for x in rows)
+ assert all(x["assertions"]==10 for x in rows)
  pathlib.Path("repeated_runs.json").write_text(json.dumps(rows,indent=2)+"\n")
  print(json.dumps({"runs":len(rows),"assertions":sum(x["assertions"] for x in rows),"nested_submodules":"PASS","lfs_payload":"PASS","missing_lfs":"REJECTED","corrupt_lfs":"REJECTED","lfs_size_limit":"REJECTED","wrong_submodule_origin":"REJECTED","dirty_submodule":"REJECTED","production_authorized":False,"promotion":"HOLD"},indent=2))
 if __name__=="__main__":main()
