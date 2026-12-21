@@ -1,0 +1,29 @@
+{
+  "checks": 273,
+  "scenarios": [
+    {
+      "scenario": "historical",
+      "quarantined_first": 3,
+      "eligible_after_first": 0,
+      "excluded_final": 6,
+      "budget": 6
+    },
+    {
+      "scenario": "selective",
+      "quarantined_first": 4,
+      "eligible_after_first": 0,
+      "excluded_final": 6,
+      "budget": 6
+    },
+    {
+      "scenario": "preserve",
+      "quarantined_first": 2,
+      "eligible_after_first": 1,
+      "budget": 6
+    }
+  ],
+  "historical_decisions": 120,
+  "observations": 18,
+  "retained_budget": true,
+  "legacy_migration_rejected": true
+}
