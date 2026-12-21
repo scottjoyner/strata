@@ -1,0 +1,61 @@
+{
+  "phase": "89L",
+  "status": {
+    "functional_qualification": "PASS",
+    "phase89k_integration": "PASS",
+    "production_authorized": false,
+    "promotion": "HOLD"
+  },
+  "qualification": {
+    "runs": 10,
+    "assertions_per_run": 20,
+    "assertions_total": 200,
+    "transactional_policy_updates": "PASS",
+    "generation_cas": "PASS",
+    "event_idempotency": "PASS",
+    "monotonic_minimum_epoch": "PASS",
+    "approved_key_rotation": "PASS",
+    "monotonic_revocation": "PASS",
+    "journal_tampering": "REJECTED",
+    "stale_database_with_current_witness": "REJECTED",
+    "crash_after_witness_before_database_commit": "FAIL_CLOSED",
+    "missing_witness": "REJECTED",
+    "concurrent_same_generation_writers": "1 winner / 1 stale reject"
+  },
+  "phase89k_integration": {
+    "source_repository": "https://github.com/scottjoyner/knowledge",
+    "source_ref": "refs/heads/research/strata-factory-89f19-20261221",
+    "source_commit": "7613a26c7dd79db455de0b6b5135091d179ef14f",
+    "snapshot_files": 111,
+    "snapshot_bytes": 1578464,
+    "signature_initially_valid": true,
+    "test_key_id": "456d7d6548818f5702d5176587dfed2cb78b454c6749e26b018baa90d39bf30f",
+    "minimum_epoch_advanced": 12,
+    "minimum_epoch_after": 13,
+    "trust_revision": 1,
+    "revoked_key": "456d7d6548818f5702d5176587dfed2cb78b454c6749e26b018baa90d39bf30f",
+    "restart_readback": "PASS",
+    "revoked_signature": "REJECTED",
+    "stale_epoch_without_revocation": "REJECTED"
+  },
+  "witness": {
+    "kind": "same-host detached JSON witness",
+    "atomic_replace_and_fsync": true,
+    "protects_against_database_only_rollback": true,
+    "protects_against_rollback_of_both_database_and_witness": false,
+    "hardware_or_remote_anchor": false
+  },
+  "limitations": [
+    "same-host witness is not a hardware monotonic counter or remote trust anchor",
+    "rolling back both SQLite database and witness is not detectable",
+    "approved-additions list must itself be rooted externally",
+    "no cross-host writer qualification",
+    "no production trust enrollment",
+    "no production Magnitude/SensorGraft integration",
+    "no LLM inference savings measured"
+  ],
+  "package": {
+    "zip_name": "phase89l_policy_journal.zip",
+    "production_authorized": false
+  }
+}
