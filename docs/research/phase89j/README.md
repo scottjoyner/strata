@@ -24,7 +24,7 @@ Ten runs, ten assertions per run: **100/100 PASS**.
 - Nested submodule manifest tampering rejected.
 
 ## Actual research-tree snapshot
-Source worktree: /home/scott/worktrees/strata-factory-89f19-20261221.
+Source worktree: /home/scott/worktrees/strata-factory-89f19-20261221 (remote scottjoyner/knowledge, branch research/strata-factory-89f19-20261221).
 Commit: 7613a26c7dd79db455de0b6b5135091d179ef14f.
 Root tree: a4d5ec029552c52bcf9b8ab8ff574025a4e6e283.
 Selected paths: 50-Research/computational-verification/strata-factory, 20-Projects/sensorgraft-trace, 50-Research/magnitude-sdk.
