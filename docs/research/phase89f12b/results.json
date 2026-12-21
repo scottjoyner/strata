@@ -1,0 +1,53 @@
+{
+  "checks": 158,
+  "cases": [
+    {
+      "mode": "client",
+      "checks": 4
+    },
+    {
+      "mode": "replay",
+      "checks": 140
+    },
+    {
+      "mode": "stale",
+      "checks": 2
+    },
+    {
+      "mode": "stale",
+      "checks": 2
+    },
+    {
+      "mode": "stale",
+      "checks": 2
+    },
+    {
+      "mode": "current",
+      "checks": 2
+    },
+    {
+      "mode": "peer-credential",
+      "checks": 1
+    },
+    {
+      "mode": "offline",
+      "checks": 1
+    },
+    {
+      "mode": "current",
+      "checks": 2
+    },
+    {
+      "mode": "diverged",
+      "checks": 2
+    }
+  ],
+  "decisions": 40,
+  "observations": 6,
+  "rollback_snapshots": 3,
+  "final_replay_revision": 14,
+  "post_crash_witness_revision": 15,
+  "post_crash_local_lifecycle": 2,
+  "crash_exit": 23,
+  "elapsed_seconds": 10.59883372100012
+}
