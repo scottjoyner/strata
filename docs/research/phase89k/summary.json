@@ -1,0 +1,81 @@
+{
+  "phase": "89K",
+  "status": {
+    "synthetic_signature_qualification": "PASS",
+    "actual_recursive_snapshot_signature": "PASS",
+    "production_trust_enrollment": "NOT_DONE",
+    "production_authorized": false,
+    "promotion": "HOLD"
+  },
+  "qualification": {
+    "runs": 10,
+    "assertions_per_run": 19,
+    "assertions_total": 190,
+    "ed25519_valid_signature": "PASS",
+    "root_commit_tamper": "REJECTED",
+    "nested_submodule_commit_tamper": "REJECTED",
+    "submodule_tree_tamper": "REJECTED",
+    "lfs_identity_tamper": "REJECTED",
+    "record_removal": "REJECTED",
+    "scope_change": "REJECTED",
+    "wrong_key": "REJECTED",
+    "revoked_key": "REJECTED",
+    "epoch_rollback": "REJECTED",
+    "signature_tamper": "REJECTED",
+    "manifest_digest_tamper": "REJECTED",
+    "duplicate_json_keys": "REJECTED",
+    "unsafe_paths": "REJECTED",
+    "record_order": "REJECTED",
+    "algorithm_confusion": "REJECTED",
+    "policy_floor_advance": "REJECTED"
+  },
+  "actual_snapshot": {
+    "repository": "https://github.com/scottjoyner/knowledge",
+    "source_ref": "refs/heads/research/strata-factory-89f19-20261221",
+    "root_commit": "7613a26c7dd79db455de0b6b5135091d179ef14f",
+    "root_tree": "a4d5ec029552c52bcf9b8ab8ff574025a4e6e283",
+    "files": 111,
+    "bytes": 1578464,
+    "policy_epoch": 12,
+    "manifest_sha256": "f1ebef419f58ace5670b9e49b1b4ab40b565ca30e714a21afe85294b53f5d75e",
+    "signature_verification": "PASS",
+    "recursive_snapshot_verification": "PASS"
+  },
+  "provider_implementation": {
+    "repository": "https://github.com/scottjoyner/strata",
+    "ref": "refs/heads/research/phase88-procedural-memory"
+  },
+  "test_key": {
+    "key_id": "456d7d6548818f5702d5176587dfed2cb78b454c6749e26b018baa90d39bf30f",
+    "test_only": true,
+    "private_key_persisted": false,
+    "out_of_band_trust": "NOT_ESTABLISHED"
+  },
+  "manifest": {
+    "algorithm": "Ed25519",
+    "canonical_json": "sorted keys, compact separators, ASCII",
+    "domain_separator": "magnitude-recursive-snapshot-manifest-v1\\0",
+    "binds": [
+      "repository",
+      "source_ref",
+      "root commit",
+      "root tree",
+      "selected paths",
+      "policy epoch",
+      "per-file Git blob and SHA-256 identity",
+      "recursive submodule commit/tree/url/nested manifest digest",
+      "Git LFS object OIDs",
+      "file and byte accounting",
+      "production authorization=false"
+    ]
+  },
+  "limitations": [
+    "test public key is delivered with the signed fixture and is not an independently enrolled authority",
+    "minimum epoch enforcement is tested against supplied trust policy but no secure monotonic counter or rollback-resistant policy store is implemented",
+    "no key rotation service or distributed revocation feed",
+    "no production trust key used",
+    "no cross-host qualification",
+    "no production Magnitude or SensorGraft integration",
+    "no LLM inference savings measured"
+  ]
+}
