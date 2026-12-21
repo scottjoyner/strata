@@ -1,0 +1,9 @@
+# Phase 89F.15F.1 — Active authorization research prototype
+
+Executed standalone SQLite state-machine prototype: **24/24 checks PASS**. Seven root-signed transitions retained. The active reuse set and historical result archive have independent entry/byte quotas. Operations: admit, deactivate, reactivate and quarantine. A quarantined issuer loses active retrieval permission; historical blobs remain retained. Restart parity, replay rejection, unauthorized active-capacity increase, wrong-signer rejection and corrupted historical output detection were tested.
+
+Final experimental state: one active 2048-byte result, three historical results totaling 6144 bytes, issuer A quarantined, unaffected issuer B still retrievable. Historical output hashes and signed controls are verified. The prototype uses SQLite FULL synchronous durability and an ordered control hash chain.
+
+**Qualification boundary:** This is a standalone local state-machine test, not integrated with the OS-isolated compact-checkpoint witness. Its admit operation does not independently validate the native graph computation or cryptographic issuer receipt; a trusted research root authorizes the transition. The prototype is not suitable for production, cannot withstand direct database replacement/rollback, and has not passed concurrent or crash-point testing. No fleet compute or production changes. Fleet observation: 44775264 kB MemAvailable and only 804 kB SwapFree.
+
+Reproduce from the conversation artifact `phase89f15f1_active_authorization.zip`, SHA-256 `25d4bde1c86c34def413ab13bc8b568c3c6e95f87a186e3c600a6d3e2291ebe4`; archive includes `active.py`, `qualify.py`, `results.json`, `README.md`, `SHA256SUMS`. Run `python qualify.py` with cryptography installed. Next: port active controls into witness-owned checkpoint transitions, validate mathematical receipts, and test concurrency, crash recovery and independent historical replay before promotion.
