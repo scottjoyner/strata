@@ -38,3 +38,6 @@ Phase 89F.16C: see `PHASE89F16C_CANONICAL_IDENTITY.md` for proposed domain-separ
 
 
 Phase 89F.16D: `PHASE89F16D_JOURNAL_IDENTITY.md` specifies STRJNL02 file-header identity, OS-CSPRNG journal UUID, separate owner-signed manifest, explicit STRJNL01 legacy enrollment without rewriting originals, and journal-export.v3. This is design-only, not implemented or qualified. Existing v1 format has no file-level journal ID; do not infer one from path or zero genesis hash.
+
+
+Phase 89F.16E: review of local Magnitude HEAD 90d4a6b SensorGraph signed graph-query evidence v2 draft is now archived in `PHASE89F16E_V2_EVIDENCE_REVIEW.md`. Strengths: Ed25519 signatures, issuer/key epoch/role/scope/audience/freshness checks, canonical body/result hashing and strict size/schema checks. Crucially it keeps snapshot consistency and query replay unverified. Holds: durable source_sequence replay/fork protection, session epoch registry, transaction identity uniqueness, independent snapshot/query replay, key rotation/revocation and JSON canonicalization edge cases. No tests/builds/live DB operations; local WIP was not modified. Swap 88 KiB and I/O elevated.
