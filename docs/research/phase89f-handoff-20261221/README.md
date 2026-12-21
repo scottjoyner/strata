@@ -32,3 +32,6 @@ Phase 89F.16F: `PHASE89F16F_REPLAY_STATE.md` specifies durable per-stream anti-r
 
 
 Phase 89F.16G: added `replay_state_reference.py`, executed with `replay_state_reference_checks=15/15 PASS`. It is explicitly an in-memory single-process reference model, not persistent/restart/concurrency/signature/live DB qualification. Covers duplicate ACK, fork conflict, sequence gap, precommit no-change, lost-ACK recovery, transaction reuse, version rollback/divergence, session epoch and policy epoch. Results: `PHASE89F16G_REPLAY_MODEL_EXECUTION.md`.
+
+
+Phase 89F.16H: `PHASE89F16H_REVOCATION_RECONCILIATION.md` separates NEW_ADMISSION under current policy from read-only RECONCILE_EXISTING for a committed receipt whose ACK was lost before later key/session revocation. Historical verification material is retained; revocation blocks new admissions but does not erase previously accepted evidence. Source sequence scope/contiguity must be issuer-defined; v2 has no predecessor hash. The 16G model currently checks active session/policy before duplicate lookup and needs revision. Its 15/15 result is only an in-memory reference-model qualification.
