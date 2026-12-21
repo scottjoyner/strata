@@ -24,14 +24,18 @@
     "bytes": 1578464,
     "atomic_basis": "one immutable Git tree",
     "working_tree_clean_at_finalization": true,
-    "independent_blob_verification": "PASS"
+    "independent_blob_verification": "PASS",
+    "repository_origin": "https://github.com/scottjoyner/knowledge",
+    "source_ref": "refs/heads/research/strata-factory-89f19-20261221"
   },
   "provider": {
     "rejects_dirty_worktree": true,
     "rejects_unpinned_submodules": true,
     "verifies_each_git_blob": true,
     "symlinks_preserved_as_inert_text": true,
-    "lfs_payload_resolution": "NOT IMPLEMENTED"
+    "lfs_payload_resolution": "NOT IMPLEMENTED",
+    "implementation_repository": "https://github.com/scottjoyner/strata",
+    "implementation_ref": "refs/heads/research/phase88-procedural-memory"
   },
   "environment": {
     "source_workspace_filesystem": "ext4",
