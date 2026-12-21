@@ -34,7 +34,9 @@
     "bytes": 1578464,
     "submodules": 0,
     "lfs_payloads": 0,
-    "verification": "PASS"
+    "verification": "PASS",
+    "repository_origin": "https://github.com/scottjoyner/knowledge",
+    "source_ref": "refs/heads/research/strata-factory-89f19-20261221"
   },
   "actual_lfs_boundaries": {
     "tracked_lfs_evidence_files_outside_selection": 2,
@@ -57,5 +59,9 @@
     "Git LFS transfer authentication and remote object server identity not verified",
     "no complete build/runtime dependency closure",
     "actual selected research paths contain no submodules or LFS"
-  ]
+  ],
+  "provider_implementation": {
+    "repository": "https://github.com/scottjoyner/strata",
+    "ref": "refs/heads/research/phase88-procedural-memory"
+  }
 }
