@@ -1,0 +1,15 @@
+{
+  "checks": 183,
+  "decisions": 40,
+  "observations": 6,
+  "witness_revision": 14,
+  "final_digest": "e294adeabd541cc0f20b3e585abf992b1c4a2fdde0bcae2f4d869c5c4e359836",
+  "rollback_snapshots": 3,
+  "tamper_cases": 6,
+  "crash_exit": 23,
+  "parallel_attempts": 16,
+  "parallel_accepts": 1,
+  "dual_rollback_detected": false,
+  "decision_ms_total": 64.673453,
+  "elapsed_seconds": 1.3968358029999308
+}
