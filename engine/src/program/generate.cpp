@@ -137,6 +137,7 @@
 #include "strata/program/logits_selection.hpp"
 #include "strata/program/conv_cache.hpp"
 #include "strata/core/computational_retention.hpp"
+#include "strata/core/computational_retention_outcome.hpp"
 #include "strata/program/split_rules.hpp"
 #include "strata/program/stage_reserve.hpp"
 #include "strata/program/split_walk.hpp"
@@ -15468,6 +15469,8 @@ int main(int argc, char** argv) {
                 ParkStage() { strata::core::progress_at("request: parking the previous conversation"); }
                 ~ParkStage() { strata::core::progress_at("request"); strata::core::progress_beat(); }
             } park_stage;
+            strata::core::retention::ParkOutcome park_outcome(stderr);
+            using ParkResult = strata::core::retention::ParkResult;
             // --conversation-cache-min-tokens: a short conversation is not worth one of the slots.  Parking is a
             // switch-time decision, so a client's small side requests would otherwise park themselves and, once the
             // cache is full, evict the long conversation they were interleaved with (oldest first) - the reuse it
@@ -15498,7 +15501,8 @@ int main(int argc, char** argv) {
                 const auto decision = retention_advisor.observe(src.ids, conversations.size() >= conversations.slots(),
                                                                 replacement, eligible);
                 strata::core::retention::write_receipt(stderr, decision);
-                if (decision.deferred) return true; // same non-error skip as the min-token rule above
+                park_outcome.begin(decision);
+                if (decision.deferred) { park_outcome.finish(ParkResult::deferred); return true; }
             }
             // With a park pool, no pool memory is given back (shrink, eviction) while device work could still be pending: the GPU is
             // idle at a park, so this costs nothing
@@ -15580,6 +15584,7 @@ int main(int argc, char** argv) {
                     std::fprintf(stderr, "strata serve: conversation cache: skip parking (stage CUDA%d: %s)\n",
                                  st->dev, err.c_str());
                     err.clear();
+                    park_outcome.finish(ParkResult::estimate_unavailable);
                     return true;
                 }
                 if (!stage_reuse[k].kv.empty()) {
@@ -15599,6 +15604,7 @@ int main(int argc, char** argv) {
             if (!strata::core::conversation_snapshot_bytes(view, src.session, g, draft0, estimate, err)) {
                 std::fprintf(stderr, "strata serve: conversation cache: skip parking (%s)\n", err.c_str());
                 err.clear(); // A recoverable miss must not poison the batched draft prefill's error channel.
+                park_outcome.finish(ParkResult::estimate_unavailable);
                 return true;
             }
             const size_t fresh_estimate = estimate;
@@ -15609,6 +15615,7 @@ int main(int argc, char** argv) {
                 err.clear();
             }
             estimate += stage_estimate;
+            park_outcome.estimate(estimate);
             // A park carrying its own retained K/V replaces memory the cache
             // already held, so capacity is make_room's call - it runs next either
             // way, and put()'s accounting still bounds the budget. The with-reuse
@@ -15618,6 +15625,7 @@ int main(int argc, char** argv) {
             if (!conversations.make_room(estimate, held)) {
                 std::fprintf(stderr, "strata serve: conversation cache: skip parking (snapshot %zu MiB exceeds available budget)\n",
                              estimate >> 20);
+                park_outcome.finish(ParkResult::budget_refused);
                 return true;
             }
             const auto t0 = Clock::now();
@@ -15687,6 +15695,7 @@ int main(int argc, char** argv) {
                                  evicted, conversations.size(),
                                  no_progress ? "; the last eviction gave no memory back, so the rest stay parked" : "",
                                  cannot_help_note.c_str());
+                    park_outcome.finish(ParkResult::ram_refused_before_capture);
                     return true;
                 }
                 if (evicted)
@@ -15719,12 +15728,12 @@ int main(int argc, char** argv) {
                         std::move(reuse), &reused_bytes, storage.empty() ? nullptr : &storage,
                         moved.empty() ? nullptr : &moved);
                 for (ConvCheckpoint& c : storage) ckpt_pool.give(std::move(c));
-                if (!saved) return false;
+                if (!saved) { park_outcome.finish(ParkResult::capture_failed); return false; }
                 pool_topup();   // what the park took (and what moved out) is allocated again, in the background
                 for (size_t k = 0; k < n_st; ++k) {   // the later stages (the last one with the draft layer's K/V)
                     auto& st = stages[k];
                     const strata::core::OnDevice on(st->dev);
-                    if (cudaDeviceSynchronize() != cudaSuccess) { err = "stage sync failed"; return false; }
+                    if (cudaDeviceSynchronize() != cudaSuccess) { err = "stage sync failed"; park_outcome.finish(ParkResult::capture_failed); return false; }
 #ifdef STRATA_WITH_LOOP
                     const strata::core::ConversationView view_k{src.ids, src.imgs, cs.parts[k], src.cvec, src.loop_key};
 #else
@@ -15732,8 +15741,10 @@ int main(int argc, char** argv) {
 #endif
                     strata::core::SavedConversation part;
                     if (!strata::core::conversation_snapshot_save(part, view_k, *src.stage_sessions[k], g, draft_of(k), err,
-                            std::move(stage_reuse[k]), &reused_bytes))
+                            std::move(stage_reuse[k]), &reused_bytes)) {
+                        park_outcome.finish(ParkResult::capture_failed);
                         return false;
+                    }
                     image.stage_images.push_back(std::move(part));
                 }
                 auto mem_after = strata::core::sample_host_memory();
@@ -15746,13 +15757,16 @@ int main(int argc, char** argv) {
                 if (!strata::core::conversation_memory_admit(
                         mem_after ? std::optional<uint64_t>(mem_after->available) : std::nullopt, 0, floor)) {
                     // the SSD tier: the captured image is written out and freed instead of thrown away (P2, entry c)
-                    if (spill_put(image, "the RAM floor after the capture")) return true;
+                    if (spill_put(image, "the RAM floor after the capture")) { park_outcome.finish(ParkResult::spill_accepted); return true; }
                     std::fprintf(stderr, "strata serve: conversation cache: skip parking (RAM floor after capture: %lld MiB needed, %s)\n",
                                  (long long) o.conversation_cache_min_free_mib, ram_note(mem_after).c_str());
+                    park_outcome.finish(ParkResult::ram_refused_after_capture);
                     return true;
                 }
                 const size_t snapshot_bytes = image.bytes();
+                park_outcome.snapshot(snapshot_bytes, reused_bytes);
                 const bool stored = conversations.put(std::move(image), held);
+                park_outcome.finish(stored ? ParkResult::stored_ram : ParkResult::cache_rejected);
                 std::fprintf(stderr, "strata serve: conversation cache: %s %zu tokens%s in %.1f ms; parked=%zu bytes=%zu evictions=%zu snapshot_bytes=%zu reused_kv_bytes=%zu\n",
                              stored ? "parked" : "skipped", src.ids.size(), src.what.c_str(),
                              std::chrono::duration<double, std::milli>(Clock::now() - t0).count(),
@@ -15767,6 +15781,7 @@ int main(int argc, char** argv) {
             } catch (const std::bad_alloc&) {
                 // The active state has not been touched. Continue with normal
                 // prompt processing rather than killing a serving process.
+                park_outcome.finish(ParkResult::allocation_failed);
                 std::fprintf(stderr, "strata serve: conversation cache: allocation failed; skip parking\n");
             }
             return true;
