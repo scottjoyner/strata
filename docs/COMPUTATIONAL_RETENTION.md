@@ -1,0 +1,13 @@
+# Computational retention advisory (candidate)
+
+The existing conversation cache is the owner of allocation, retention, exact token/image/mode matching, and restoration. This opt-in advisory is invoked by the ordinary native serving park path before any superseded-copy deletion, snapshot capture or cache eviction. It does not introduce a new cache or authorize restore or execution.
+
+- Unset, empty or unknown `STRATA_COMPUTATIONAL_RETENTION`: previous behavior, no observation.
+- `observe`: emit the advisory, never defer.
+- `probation`: on the ordinary single-device text path, defer only a first-observed outgoing park candidate under slot pressure if there is no known replacement, no held or guarded donor, no pinned checkpoint and no enabled spill tier. Existing resource and correctness gates are otherwise unchanged. The early return is the existing recoverable park-skip convention. This mode is experimental and must not become a fleet default before end-to-end model qualification.
+
+The advisor has 12 recent outgoing candidate observations and a maximum 1,048,576-token fingerprint scan. The private fingerprint is an economic hint, not a cache-match or provenance identity. Extending a prompt changes its key; outgoing opportunities are not measured future reuse. A collision can only change the advisory. Slot pressure is not a byte-budget estimator. The policy does not rank existing eviction victims or replace root/pin/guard protection. No raw token IDs, fingerprints, numerical data or credentials are exported.
+
+`STRATA_RETENTION_V1 ` lines contain JSON schema `computational-retention.v1`, policy `pressure-probation.v1`, mode, per-advisor sequence, token count, prior observations, slot pressure, replacement, enforcement eligibility, would-defer and deferred. This is a reported decision, not proof a park completed, economic benefit, or an authenticated execution receipt. Consumers must preserve process-incarnation identity, external digest provenance and gaps; never grant execution based on this record. No protocol consumer is required for the default engine.
+
+The CPU-only unit test is wired into STRATA_BUILD_CONVERSATION_TESTS. Its source and header were compiled locally with C++20, -DNDEBUG and warnings-as-errors: 28 controls passed. Actual serving engine compile/link, real GPU model numerical parity, latency/energy improvement, and live telemetry delivery remain unqualified. First acceptance gate: build the exact candidate and qualify observation-only on admitted hardware; compare prefill/park/restore cost and output equivalence before any probation enforcement.

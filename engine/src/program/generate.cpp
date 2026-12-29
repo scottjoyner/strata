@@ -136,6 +136,7 @@
 #include "prefill_yield.hpp"   // STRATA_PREFILL_YIELD_TOKENS (header-only rules)
 #include "strata/program/logits_selection.hpp"
 #include "strata/program/conv_cache.hpp"
+#include "strata/core/computational_retention.hpp"
 #include "strata/program/split_rules.hpp"
 #include "strata/program/stage_reserve.hpp"
 #include "strata/program/split_walk.hpp"
@@ -15456,6 +15457,8 @@ int main(int argc, char** argv) {
             });
         };
         pool_topup();   // the first request's checkpoints find the pool full
+        strata::core::retention::Advisor retention_advisor(
+            strata::core::retention::mode_from_env(std::getenv("STRATA_COMPUTATIONAL_RETENTION")));
         auto park_source = [&](const ParkSource& src, size_t held) -> bool {
             // #2049: parking copies the outgoing conversation's running checkpoints and K/V into host memory, which
             // is a silent stretch of the "request" stage; when the OS has paged that memory out it takes minutes.
@@ -15474,6 +15477,28 @@ int main(int argc, char** argv) {
                                      "minimum; parked=%zu)\n",
                              src.ids.size(), (long long) o.conversation_cache_min_tokens, conversations.size());
                 return true;
+            }
+            // Computational retention is an economic advisory, not a cache identity or RAM admission override.
+            // Observe the ordinary single-device text path; never defer a pin, a held/guarded donor, or an SSD spill.
+            // The skip precedes any superseded-entry deletion, capture, or eviction.
+            if (retention_advisor.mode() != strata::core::retention::Mode::off &&
+                conversations.enabled() && src.with_reuse && stages.empty() && src.imgs.empty() && !src.cvec
+#ifdef STRATA_WITH_LOOP
+                && src.loop_key == 0
+#endif
+                ) {
+                const bool pinned = std::any_of(src.checks.begin(), src.checks.end(),
+                                               [](const ConvCheckpoint& c) { return c.pinned; });
+#ifdef STRATA_WITH_LOOP
+                const bool replacement = conversations.parked_prefix_tokens(src.ids, src.imgs, src.checks, src.cvec, src.loop_key) != 0;
+#else
+                const bool replacement = conversations.parked_prefix_tokens(src.ids, src.imgs, src.checks, src.cvec) != 0;
+#endif
+                const bool eligible = held == 0 && !conversations.guarded() && !spill.enabled() && !pinned;
+                const auto decision = retention_advisor.observe(src.ids, conversations.size() >= conversations.slots(),
+                                                                replacement, eligible);
+                strata::core::retention::write_receipt(stderr, decision);
+                if (decision.deferred) return true; // same non-error skip as the min-token rule above
             }
             // With a park pool, no pool memory is given back (shrink, eviction) while device work could still be pending: the GPU is
             // idle at a park, so this costs nothing
