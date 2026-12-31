@@ -1,0 +1,22 @@
+[
+  {
+    "case": "missing-asset",
+    "exit": 1,
+    "no_review_started": true
+  },
+  {
+    "case": "corrupt-asset",
+    "exit": 1,
+    "no_review_started": true
+  },
+  {
+    "case": "wrong-anchor",
+    "exit": 1,
+    "no_review_started": true
+  },
+  {
+    "case": "wrong-binary-pin",
+    "exit": 1,
+    "no_review_started": true
+  }
+]
